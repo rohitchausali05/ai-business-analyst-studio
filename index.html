@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Analyst Studio – by Rohit Chausali</title>
+<meta name="description" content="Upload a CSV or Excel file and run time series, regression and classification models in your browser. Works offline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST</b><small>by Rohit Chausali</small></div></div>
+<nav id="nav">
+<button data-go="dash">📊 Dashboard</button>
+<button data-go="s1">📁 Upload Data</button>
+<button data-go="s2">🧾 Data Profile</button>
+<button data-go="s3">📈 Correlations</button>
+<button data-go="s4">⚙️ Run Analysis</button>
+<button data-go="s5">🏆 Results</button>
+</nav>
+<div class="sfoot">Regression · Classification · Time series · Works offline</div>
+</aside>
+<div class="main">
+<div class="top"><div><h1 id="vt">Dashboard</h1><p id="vs"></p></div>
+<div class="acts"><button class="ghost" id="th" aria-label="Switch light or dark theme">🌙 Theme</button><button id="toprun">▶ Run analysis</button></div></div>
+<main>
+
+<section class="view on" id="dash"><div class="kpis" id="kpis"></div>
+<div class="two"><div class="card"><h2>Dataset Summary</h2><div id="sum"></div></div><div class="card"><h2>Data Checks</h2><div id="chk"></div></div></div></section>
+
+<section class="view" id="s1"><div class="card"><h2>Project information</h2><div class="grid">
+<div><label for="pj">Project name</label><input id="pj"></div><div><label for="cl">Client</label><input id="cl"></div><div><label for="pb">Prepared by</label><input id="pb" value="Rohit Chausali"></div><div><label for="dt">Date</label><input id="dt" type="date"></div><div><label for="rv">Revision</label><input id="rv" value="R0"></div><div><label for="pr">Business problem</label><input id="pr" placeholder="e.g. Forecast monthly sales"></div></div></div><div class="card"><h2>Upload your data</h2>
+<div class="drop" id="drop" tabindex="0">Drop a CSV or Excel (.xlsx) file here, or click to browse</div>
+<input type="file" id="file" accept=".csv,.txt,.xlsx" hidden>
+<div class="grid"><div id="shw" class="hide"><label for="sheet">Excel sheet</label><select id="sheet"></select></div></div>
+<p id="err" class="tip" role="alert"></p>
+<button class="ghost" id="sample">Try sample data</button>
+<p class="tip">Your file never leaves this device. Everything runs in the browser.</p></div></section>
+
+<section class="view" id="s2"><div class="card"><h2>Data profile</h2><div id="prof"><p class="tip">Upload a file to see its profile.</p></div></div></section>
+<section class="view" id="s3"><div class="card"><h2>Correlations (numeric columns)</h2><div id="eda" class="tw"><p class="tip">Upload a file to see correlations.</p></div></div></section>
+
+<section class="view" id="s4"><div class="card"><h2>Choose the analysis</h2>
+<div class="grid">
+<div><label for="task">Task</label><select id="task"><option value="reg">Regression (predict a number)</option><option value="cls">Classification (predict a category)</option><option value="ts">Time series (forecast over time)</option></select></div>
+<div><label for="target">Target column</label><select id="target"></select></div>
+<div id="dw" class="hide"><label for="date">Date column</label><select id="date"></select></div>
+<div id="pw" class="hide"><label for="period">Season length (blank = auto)</label><input id="period" type="number" min="1" placeholder="e.g. 12 for monthly"></div>
+<div id="hw" class="hide"><label for="hor">Forecast steps ahead</label><input id="hor" type="number" min="1" value="6"></div>
+<div id="fw"><label for="feat">Feature columns (Ctrl/Cmd-click to pick)</label><select id="feat" multiple size="6"></select></div>
+</div>
+<h2 style="margin-top:10px">Acceptance criteria, cleaning and business value</h2>
+<div class="grid">
+<div><label for="aR2">Minimum acceptable R2 / F1</label><input id="aR2" type="number" min="0" max="1" step="0.05" value="0.7"></div>
+<div><label for="aMAPE">Maximum acceptable MAPE %</label><input id="aMAPE" type="number" min="1" value="15"></div>
+<div><label for="cm">Missing values</label><select id="cm"><option value="median">Fill with median</option><option value="mean">Fill with mean</option><option value="mode">Fill with most common</option><option value="drop">Drop those rows</option></select></div>
+<div><label for="co">Outliers (IQR rule)</label><select id="co"><option value="keep">Keep</option><option value="cap">Cap to limits</option><option value="remove">Remove rows</option></select></div>
+<div><label for="cd">Duplicate rows</label><select id="cd"><option value="">Keep</option><option value="1">Remove duplicates</option></select></div>
+<div><label for="bv">Value per unit</label><input id="bv" type="number" value="1" step="any"></div>
+<div><label for="cur">Currency symbol</label><input id="cur" value="₹" maxlength="4"></div>
+</div>
+<p id="rec" class="tip"></p>
+<button id="run">▶ Run analysis</button>
+<p id="err2" class="tip" role="alert"></p></div></section>
+
+<section class="view" id="s5"><div class="phead" id="phead"></div><div class="card"><h2>Results</h2><div id="res"><p class="tip">Run an analysis to see results here.</p></div></div></section>
+</main>
+</div>
+</div>
+<div id="loader" role="status"><div id="lt"></div><div class="bar"><i></i></div><div id="ls"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
