@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Business Analyst Studio 2.0 – by Rohit Chausali</title>
+<title>AI Business Analyst Studio 3.0 – by Rohit Chausali</title>
 <meta name="description" content="Upload a CSV or Excel file and run time series, regression and classification models in your browser. Works offline.">
 <style>
 :root{--p:#F97316;--bg:#F4F0EB;--side:#FFFFFF;--sf:#ECE8E3;--tx:#1F2937;--mu:#6B7280;--bd:#D9D3CC;--ok:#16a34a;--wa:#d97706;--er:#dc2626;--sh:0 4px 14px #0002}
@@ -101,18 +101,33 @@ h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
 .rt{margin-bottom:16px}
 .rt h2{border-bottom:1px solid var(--bd);padding-bottom:4px}
 
+
+#fab{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;font-size:1.5rem;padding:0;z-index:7;box-shadow:0 6px 18px #0004}
+#fab.pulse{animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #f9731699}70%{box-shadow:0 0 0 14px #f9731600}100%{box-shadow:0 0 0 0 #f9731600}}
+@media(prefers-reduced-motion:reduce){#fab.pulse{animation:none}}
+#fpanel{position:fixed;right:20px;bottom:88px;width:min(400px,calc(100vw - 24px));height:min(620px,76vh);background:var(--side);border:1px solid var(--bd);border-radius:16px;box-shadow:0 12px 36px #0005;z-index:7;display:none;flex-direction:column;overflow:hidden}
+#fpanel.show{display:flex}
+.fh{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--bd);background:var(--sf)}
+.fh span{display:flex;gap:6px}.fh button{padding:4px 9px}
+#fchat{flex:1;overflow-y:auto;padding:8px 12px;margin:0;max-height:none}
+.fchips{max-height:96px;overflow-y:auto;padding:6px 12px;border-top:1px solid var(--bd)}
+.fin{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--bd)}
+.fin input{flex:1}
+.bub.ai button.chip2{margin:2px 4px 2px 0}
+@media print{#fab,#fpanel{display:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST 2.0</b><small>by Rohit Chausali</small></div></div>
+<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST 3.0</b><small>by Rohit Chausali</small></div></div>
 <nav id="nav">
 <button data-go="dash">📊 Dashboard</button>
 <button data-go="s1">📁 Data Workspace</button>
 <button data-go="s2">🧾 Data Quality</button>
 <button data-go="bi">📈 Business Intelligence</button>
-<button data-go="ask">💬 AI Analyst</button>
+<button data-go="ask">💬 Assistant</button>
 <button data-go="rc">🔎 Root Cause</button>
 <button data-go="s3">🔗 Correlations</button>
 <button data-go="s4">⚙️ Run Analysis</button>
@@ -171,7 +186,7 @@ h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
 <div><label for="bv">Value per unit</label><input id="bv" type="number" value="1" step="any"></div>
 <div><label for="cur">Currency symbol</label><input id="cur" value="₹" maxlength="4"></div>
 </div>
-<p id="rec" class="tip"></p>
+<p id="rectxt" class="tip"></p>
 <button id="run">▶ Run analysis</button>
 <p id="err2" class="tip" role="alert"></p></div></section>
 
@@ -190,7 +205,7 @@ h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
 <div class="two"><div class="card"><canvas id="cb1"></canvas></div><div class="card"><canvas id="cb2"></canvas></div></div>
 <div class="card"><h2>Segment performance</h2><div id="bit" class="tw"></div></div></section>
 
-<section class="view" id="ask"><div class="card"><h2>AI Business Analyst (offline)</h2><p class="tip">Answers come from real calculations on your data. No external AI is used and your data stays on this device, so questions should mention a column name or ask about totals, top or lowest segments, trends, reasons for a change, correlations, forecasts or what to focus on.</p><div id="chips"></div><div id="chat" class="chatbox"></div><div class="grid"><input id="q" placeholder="Ask a question about your data..." aria-label="Question"></div><button id="ask1">Ask</button> <button class="ghost" id="askclr">New conversation</button></div></section>
+<section class="view" id="ask"><div class="card"><h2>Assistant (offline)</h2><p class="tip">Ask in plain language or tell me what to do: clean data, filter, run a forecast, save a scenario, generate the report. Answers come from real calculations on your data. No external AI is used and your data stays on this device. The same assistant is available from the chat button on every page.</p><div id="chips"></div><div id="chat" class="chatbox"></div><div class="grid"><input id="q" placeholder="Ask a question about your data..." aria-label="Question"></div><button id="ask1">Ask</button> <button class="ghost" id="askclr">New conversation</button></div></section>
 
 <section class="view" id="rc"><div class="card"><h2>Root cause analysis</h2><div class="grid">
 <div><label for="rm">Metric</label><select id="rm"></select></div><div><label for="rd">Date column</label><select id="rd"></select></div><div><label for="rg">Segment column</label><select id="rg"></select></div>
@@ -212,6 +227,8 @@ h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
 </main>
 </div>
 </div>
+<button id="fab" class="pulse" aria-label="Open assistant" aria-expanded="false">💬</button>
+<div id="fpanel" role="dialog" aria-label="Assistant"><div class="fh"><b>Assistant</b><span><button class="ghost" id="fexp" title="Export chat" aria-label="Export chat">⬇</button><button class="ghost" id="fclr" title="New conversation" aria-label="New conversation">↺</button><button class="ghost" id="fx" aria-label="Close assistant">✕</button></span></div><div id="fchat" class="chatbox"></div><div id="fchips" class="fchips"></div><div class="fin"><input id="fq" placeholder="Ask or tell me what to do..." aria-label="Message to the assistant"><button id="fsend">Send</button></div></div>
 <div id="loader" role="status"><div id="lt"></div><div class="bar"><i></i></div><div id="ls"></div></div>
 <script>
 /* AI Business Analyst Studio - by Rohit Chausali. No libraries, works offline. */
@@ -360,7 +377,7 @@ if(!on)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#lt')
 let i=0;$('#lt').textContent='';li=setInterval(()=>{i=(i+1)%(full.length+10);$('#lt').textContent=full.slice(0,i||1)},130)}
 const status=m=>{$('#ls').textContent=m};
 const TITLES={dash:['Dashboard','Overview of the current dataset'],s1:['Data Workspace','Upload, inspect and manage your dataset (CSV, Excel or JSON)'],s2:['Data Quality & Profiling','Column types, quality checks, cleaning and data health'],s3:['Correlations','How numeric columns move together'],s4:['Run Analysis','Pick a task, target and features'],s5:['Results','Model comparison, metrics and charts'],bi:['Business Intelligence','KPIs with formulas, trends and segment performance'],ask:['AI Business Analyst','Ask questions in plain language. Answers come from real calculations'],rc:['Root Cause Analysis','What contributed to a change, and what is only a hypothesis'],sc:['Scenario & What-If','Simulate changes to price, volume and cost'],rec:['Recommendations','Findings, evidence, priority and suggested actions'],rep:['Reports & Exports','Executive report, KPI and data exports']};
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go==id));$('#vt').textContent=TITLES[id][0];$('#vs').textContent=TITLES[id][1];scrollTo(0,0);if(id=='s5'&&RES&&RES.redraw)RES.redraw();const fx={bi:renderBI,ask:renderAsk,sc:renderSC,rec:renderRec}[id];if(fx&&H.length)fx()}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go==id));$('#vt').textContent=TITLES[id][0];$('#vs').textContent=TITLES[id][1];scrollTo(0,0);if(id=='s5'&&RES&&RES.redraw)RES.redraw();const fx={bi:renderBI,ask:renderAsk,sc:renderSC,rec:renderRec}[id];if(fx&&H.length)fx();try{renderChips()}catch(e){}}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#toprun').onclick=()=>H.length?$('#run').click():go('s1');
 function dash(){const s=STAT,has=H.length&&s,cnt=k=>H.slice(0,NC0).filter(h=>T[h]==k).length,ok=(c,t)=>`<div class="chk ${c}">[${{pass:'PASS',info:'INFO',warn:'WARNING'}[c]}] ${t}</div>`;
@@ -410,7 +427,7 @@ if(isN&&/date|time|month|day|period/i.test(h)&&ne.every(x=>num(x)>20000&&num(x)<
 if(isN){T[h]='num';N[h]=C[h].map(x=>x===''?NaN:num(x));return}
 ne=C[h].filter(x=>x!=='');T[h]=ne.length&&/\d/.test(ne[0])&&ne.filter(x=>isFinite(Date.parse(x))).length>=.9*ne.length?'date':'cat'});
 NC0=H.length;H.filter(h=>T[h]=='date').forEach(h=>{const u=x=>/^\d{4}-\d\d-\d\d/.test(x);[['year',x=>u(x)?+x.slice(0,4):new Date(x).getFullYear()],['month',x=>u(x)?+x.slice(5,7):new Date(x).getMonth()+1]].forEach(([k,f])=>{const nm=h+'_'+k;C[nm]=C[h].map(x=>isFinite(Date.parse(x))?String(f(x)):'');N[nm]=C[nm].map(x=>x===''?NaN:+x);T[nm]='num';H.push(nm)})});
-N0=N;LAST=null;ORIG={C:cloneObj(C),N:cloneObj(N),n};LOGS=[];PG=0;CHAT=[];SC=[];profile();corr();fillSel();fillBI();renderPreview(0);renderLog();dash();go('dash')}
+N0=N;LAST=null;ORIG={C:cloneObj(C),N:cloneObj(N),n};LOGS=[];PG=0;SC=[];CTX={m:null,kind:null};profile();corr();fillSel();fillBI();renderPreview(0);renderLog();dash();go('dash')}
 const table=(hd,rows)=>`<div class="tw"><table><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 function profile(){let ms=0,mc=0;const rows=H.map(h=>{const v=C[h],mi=v.filter(x=>x==='').length;ms+=mi/n;mc+=mi;const u=new Set(v).size;let s='';
 if(T[h]=='num'){const a=N[h].filter(isFinite).sort((x,y)=>x-y),q=p=>a[Math.floor(p*(a.length-1))],iq=q(.75)-q(.25),mu=avg(a),sv=Math.sqrt(avg(a.map(v=>(v-mu)**2))),ol=a.filter(v=>v<q(.25)-1.5*iq||v>q(.75)+1.5*iq).length;s=`mean ${fmt(mu)}, Q1 ${fmt(q(.25))}, median ${fmt(q(.5))}, Q3 ${fmt(q(.75))}, sd ${fmt(sv)}, min ${fmt(a[0])}, max ${fmt(a[a.length-1])}, outliers ${ol}`}return[h,T[h]=='num'?'number':T[h]=='date'?'date':'category/text',(100*mi/n).toFixed(1)+'%',u,s]});
@@ -426,7 +443,7 @@ const nums=H.filter(h=>T[h]=='num');if(nums.length)$('#target').value=nums[nums.
 function sync(){const k=$('#task').value,t=$('#target').value;show('#dw',k=='ts');show('#pw',k=='ts');show('#hw',k=='ts');show('#fw',k!='ts');
 $('#feat').innerHTML=H.filter(h=>h!==t&&T[h]!='date'&&!(T[h]=='cat'&&new Set(C[h]).size>20&&new Set(C[h]).size>n/2)).map(h=>`<option selected>${esc(h)}</option>`).join('');
 const u=new Set(C[t]).size,hasD=H.some(h=>T[h]=='date');
-$('#rec').textContent=T[t]=='num'&&u>10?'Suggestion: "'+t+'" is a number, so use Regression'+(hasD?' or Time series (you have a date column).':'.'):'Suggestion: "'+t+'" has '+u+' distinct values, so use Classification.'}
+$('#rectxt').textContent=T[t]=='num'&&u>10?'Suggestion: "'+t+'" is a number, so use Regression'+(hasD?' or Time series (you have a date column).':'.'):'Suggestion: "'+t+'" has '+u+' distinct values, so use Classification.'}
 $('#task').onchange=sync;$('#target').onchange=sync;
 
 /* design matrix: impute + one-hot + standardise using TRAIN rows only */
@@ -457,8 +474,8 @@ try{task=='ts'?await runTS(t):await runML(task,t,[...$('#feat').selectedOptions]
 const bd=(v,k)=>`<span class="badge ${v>=.8?'g':v>=.5?'y':'r'}">${f3(v)}</span>`;
 const bdMape=v=>`<span class="badge ${v<10?'g':v<20?'y':'r'}">${f3(v)}</span>`;
 function finish(msg,hd,rows,csv,drawFn){RES={drawFn,redraw:()=>RES.cur!=null&&$('#s5').classList.contains('on')&&RES.drawFn(RES.cur)};
-$('#res').innerHTML=`<div>${msg}</div><div class="tw"><table><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr data-i="${i}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p class="tip">Click a model row to see its charts.</p><button class="ghost" id="dl">Download results CSV</button> <button class="ghost" id="pdf">Download PDF report</button><div id="viz"></div>`;
-$('#pdf').onclick=()=>print();$('#dl').onclick=()=>dlCSV(csv,'results.csv');
+$('#res').innerHTML=`<div>${msg}</div><div class="tw"><table><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr data-i="${i}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p class="tip">Click a model row to see its charts.</p><button class="ghost" id="dl">Download results CSV</button> <button class="ghost" id="pdf">Download PDF report</button> <button class="ghost" id="expl">Explain these results</button><div id="viz"></div>`;
+$('#pdf').onclick=()=>print();$('#expl').onclick=()=>say('Explain these results');$('#dl').onclick=()=>dlCSV(csv,'results.csv');
 $('#res').onclick=e=>{const r=e.target.closest('tr[data-i]');if(r)pick(+r.dataset.i)};go('s5');pick(0)}
 function pick(i){RES.cur=i;RES.drawFn(i)}
 
@@ -474,7 +491,7 @@ out.sort((a,b)=>b.te[key]-a.te[key]);const b=out[0],gap=b.tr[key]-b.te[key];
 const msg=task=='reg'?`<b>${esc(b.name)}</b> fits best. R&sup2; = ${f3(b.te.R2)} means it explains about ${Math.max(0,Math.round(b.te.R2*100))}% of the variation in ${esc(t)} on unseen data; typical error is about ${fmt(b.te.RMSE)}.`:`<b>${esc(b.name)}</b> fits best. It classifies ${Math.round(b.te.Accuracy*100)}% of unseen rows correctly (F1 = ${f3(b.te.F1)}).`;
 const crit=+$('#aR2').value||.7,sc=b.te[key],checks=[[sc>=crit?'pass':'fail',`Test ${key=='R2'?'R2':'F1'} of ${f3(sc)} ${sc>=crit?'meets':'is below'} your minimum of ${crit}.`],[gap>.15?'warn':'pass',gap>.15?`Possible overfitting: train score ${f3(b.tr[key])} vs test score ${f3(sc)}.`:'No sign of overfitting (train and test scores are close).'],[sc>.99?'warn':'pass',sc>.99?'The score is almost perfect. Check for a feature that gives away the target (data leakage).':'No data leakage signal from the score.'],[idx.length<100?'warn':'pass',idx.length<100?`Only ${idx.length} usable rows. Results may be unstable.`:`${idx.length} usable rows.`]];
 if(task=='cls'){const ct={};idx.forEach(i=>ct[Y(i)]=(ct[Y(i)]||0)+1);const mn=Math.min(...Object.values(ct))/idx.length;checks.push([mn<.1?'warn':'pass',mn<.1?`Target is imbalanced (smallest class ${Math.round(mn*100)}%). Accuracy can mislead, so read F1.`:'Classes are reasonably balanced.'])}
-const gd=b.imp?grp(dz.names,b.imp):null;LAST={model:b.name,sl:task=='reg'?'R2':'F1',sv:f3(sc),tl:'TOP DRIVER',tv:gd?gd[0][0]+' ('+Math.round(gd[0][1])+'%)':'n/a',status:stat(checks)};dash();
+const gd=b.imp?grp(dz.names,b.imp):null;LAST={model:b.name,target:t,sl:task=='reg'?'R2':'F1',sv:f3(sc),err:b.te.RMSE,tl:'TOP DRIVER',tv:gd?gd[0][0]+' ('+Math.round(gd[0][1])+'%)':'n/a',status:stat(checks),checks};dash();
 const hd=task=='reg'?['Model','R2 (test)','Adj R2','RMSE','MAE','MAPE %','R2 (train)']:['Model','Accuracy','Precision','Recall','F1','F1 (train)'];
 const rows=out.map(o=>o.err?[esc(o.name),'failed: '+esc(o.err)]:task=='reg'?[esc(o.name),bd(o.te.R2),f3(o.te.AdjR2),f3(o.te.RMSE),f3(o.te.MAE),f3(o.te.MAPE),f3(o.tr.R2)]:[esc(o.name),bd(o.te.Accuracy),f3(o.te.Precision),f3(o.te.Recall),bd(o.te.F1),f3(o.tr.F1)]);
 const csv=[hd,...out.map(o=>o.err?[o.name,'failed']:task=='reg'?[o.name,o.te.R2,o.te.AdjR2,o.te.RMSE,o.te.MAE,o.te.MAPE,o.tr.R2]:[o.name,o.te.Accuracy,o.te.Precision,o.te.Recall,o.te.F1,o.tr.F1])];
@@ -497,7 +514,7 @@ try{if(name=='Seasonal Naive'&&m<2)throw Error('needs season length > 1');const 
 out.sort((p,q)=>p.te.RMSE-q.te.RMSE);const b=out[0],step_=gaps[gaps.length>>1],ft=Array.from({length:h},(_,i)=>xs[xs.length-1]+step_*(i+1));
 let fb;try{fb=b.fn(a,h,m)}catch(e){fb=[]}const msg=`<b>${esc(b.name)}</b> forecasts best on the last ${nt} points: it misses by about ${f3(b.te.MAPE)}% on average (MAPE), RMSE ${fmt(b.te.RMSE)}. Season length used: ${m}. The shaded band is an approximate 95% range (+/-1.96 x RMSE). Forecast total for the next ${h} periods: ${CUR()}${fmt(fb.reduce((x,y)=>x+y,0)*BV())}.`;
 const crit=+$('#aMAPE').value||15,checks=[[b.te.MAPE<=crit?'pass':'fail',`Test MAPE of ${f3(b.te.MAPE)}% ${b.te.MAPE<=crit?'is within':'is above'} your maximum of ${crit}%.`],[a.length<24?'warn':'pass',a.length<24?`Only ${a.length} dated points. Longer history gives safer forecasts.`:`${a.length} dated points.`],[m>1&&a.length<2*m?'warn':'pass',m>1&&a.length<2*m?'The series is shorter than 2 full seasons, so seasonal methods may be unreliable.':'Enough history for the season length used.']];
-LAST={model:b.name,sl:'MAPE',sv:f3(b.te.MAPE)+'%',tl:'TREND',tv:fb.length?(fb[fb.length-1]>=a[a.length-1]?'Up':'Down'):'n/a',status:stat(checks)};dash();
+LAST={model:b.name,target:t,sl:'MAPE',sv:f3(b.te.MAPE)+'%',err:b.te.RMSE,tl:'TREND',tv:fb.length?(fb[fb.length-1]>=a[a.length-1]?'Up':'Down'):'n/a',status:stat(checks),checks};dash();
 const hd=['Model','MAE','RMSE','MAPE %','sMAPE %'],rows=out.map(o=>o.err?[esc(o.name),'failed: '+esc(o.err)]:[esc(o.name),f3(o.te.MAE),f3(o.te.RMSE),bdMape(o.te.MAPE),f3(o.te.sMAPE)]);
 const csv=[hd,...out.map(o=>o.err?[o.name,'failed']:[o.name,o.te.MAE,o.te.RMSE,o.te.MAPE,o.te.sMAPE])],xl=v=>new Date(v).toISOString().slice(0,10);
 finish(msg+cl.note+chk(checks),hd,rows,csv,i=>{const o=out[i];if(o.err){$('#viz').innerHTML='';return}const c=cc();let fc;try{fc=o.fn(a,h,m)}catch(e){fc=[]}const r=o.te.RMSE*1.96;
@@ -529,7 +546,7 @@ return L.filter(x=>q[x[0]].length).map(x=>ok(x[2],x[1]+': '+esc(q[x[0]].join(', 
 /* ----- dashboard extras ----- */
 function dashX(){try{const has=H.length&&STAT;$('#ds').textContent=has?FN+' · '+n+' rows':'No dataset';
 $('#ins').innerHTML=has?insights().map(x=>'<p>'+x+'</p>').join('')||'<p class="tip">Not enough columns for insights.</p>':'<p class="tip">Insights appear after you load data.</p>';
-$('#drec').innerHTML=has?recs().slice(0,3).map(r=>`<div class="chk ${r.p=='High'?'warn':'info'}">[${r.p.toUpperCase()}] ${esc(r.t)}: ${esc(r.f)}</div>`).join('')||'<p class="tip">No recommendations yet.</p>':'<p class="tip">Recommendations appear after you load data.</p>'}catch(e){}}
+$('#drec').innerHTML=has?recs().slice(0,3).map(r=>`<div class="chk ${r.p=='High'?'warn':'info'}">[${r.p.toUpperCase()}] ${esc(r.t)}: ${esc(r.f)}</div>`).join('')||'<p class="tip">No recommendations yet.</p>':'<p class="tip">Recommendations appear after you load data.</p>';renderChips()}catch(e){}}
 
 /* ----- business intelligence ----- */
 function fillBI(){if(!H.length)return;const R=roles(),oc=H.slice(0,NC0),nums=oc.filter(h=>T[h]=='num'),opt=(a,none)=>(none?'<option value="">(none)</option>':'')+a.map(h=>`<option>${esc(h)}</option>`).join('');
@@ -683,12 +700,12 @@ function refreshAll(){profile();corr();fillSel();fillBI();renderPreview(PG);dash
 function renderPreview(p){if(!H.length){$('#wsp').innerHTML='';return}PG=Math.max(0,Math.min(p||0,Math.ceil(n/50)-1));const cols=H.slice(0,NC0),a=PG*50;
 $('#wsp').innerHTML=`<h2 style="margin-top:12px">Dataset preview</h2><p class="tip"><b>${esc(FN)}</b>: ${n} rows, ${NC0} columns. Showing rows ${a+1} to ${Math.min(n,a+50)}.</p>`+table(cols,Array.from({length:Math.min(50,n-a)},(_,i)=>cols.map(h=>C[h][a+i])))+`<p><button class="ghost" id="pgp">Previous</button> <button class="ghost" id="pgn">Next</button> <button class="ghost" id="rmv">Remove dataset</button> <button class="ghost" id="svp">Save project (.json)</button> <button class="ghost" id="opp">Open project or JSON</button></p>`;
 $('#pgp').onclick=()=>renderPreview(PG-1);$('#pgn').onclick=()=>renderPreview(PG+1);$('#rmv').onclick=()=>{if(confirm('Remove this dataset from the workspace? Your original file is not changed.'))clearAll()};$('#svp').onclick=saveProject;$('#opp').onclick=()=>$('#file').click()}
-function clearAll(){H=[];C={};N={};N0={};T={};n=0;NC0=0;STAT=null;LAST=null;ORIG=null;LOGS=[];FN='';CHAT=[];SC=[];RES=null;
+function clearAll(){H=[];C={};N={};N0={};T={};n=0;NC0=0;STAT=null;LAST=null;ORIG=null;LOGS=[];FN='';SC=[];CTX={m:null,kind:null};RES=null;
 ['#prof','#wsp','#eda','#bik','#bit','#chat','#chips','#rcout','#recout','#scout','#rpt','#clogout'].forEach(s=>{const e=$(s);if(e)e.innerHTML=''});$('#res').innerHTML='<p class="tip">Run an analysis to see results here.</p>';
 ['#target','#feat','#date','#bm','#bc','#bd','#bg','#bfv','#rm','#rd','#rg'].forEach(s=>$(s).innerHTML='');dash();go('s1')}
-function saveProject(){const oc=H.slice(0,NC0),o={baStudio:1,v:2,fn:FN,rows:[oc,...Array.from({length:n},(_,i)=>oc.map(h=>C[h][i]))],fields:{pj:$('#pj').value,cl:$('#cl').value,pb:$('#pb').value,dt:$('#dt').value,rv:$('#rv').value,pr:$('#pr').value},map:{bm:$('#bm').value,bc:$('#bc').value,bd:$('#bd').value,bg:$('#bg').value}};
+function saveProject(){const oc=H.slice(0,NC0),o={baStudio:1,v:3,fn:FN,chat:CHAT,rows:[oc,...Array.from({length:n},(_,i)=>oc.map(h=>C[h][i]))],fields:{pj:$('#pj').value,cl:$('#cl').value,pb:$('#pb').value,dt:$('#dt').value,rv:$('#rv').value,pr:$('#pr').value},map:{bm:$('#bm').value,bc:$('#bc').value,bd:$('#bd').value,bg:$('#bg').value}};
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=(($('#pj').value||'ba-project').replace(/[^\w-]+/g,'_'))+'.json';a.click()}
-function loadProject(o){setData(o.rows);FN=o.fn||'project';Object.entries(o.fields||{}).forEach(([k,v])=>{if($('#'+k))$('#'+k).value=v});const mp=o.map||{};['bm','bc','bd','bg'].forEach(k=>{if(mp[k]!==undefined&&[...$('#'+k).options].some(x=>x.value==mp[k]))$('#'+k).value=mp[k]});fillFV();dash();renderPreview(0)}
+function loadProject(o){setData(o.rows);FN=o.fn||'project';CHAT=(o.chat||[]).map(c=>({q:String(c.q||''),a:'<p>'+esc(new DOMParser().parseFromString(String(c.a||''),'text/html').body.textContent)+'</p>'}));renderChat();Object.entries(o.fields||{}).forEach(([k,v])=>{if($('#'+k))$('#'+k).value=v});const mp=o.map||{};['bm','bc','bd','bg'].forEach(k=>{if(mp[k]!==undefined&&[...$('#'+k).options].some(x=>x.value==mp[k]))$('#'+k).value=mp[k]});fillFV();dash();renderPreview(0)}
 
 /* ----- wiring ----- */
 ['#bm','#bc','#bd','#bf1','#bf2','#bfv'].forEach(s=>$(s).onchange=renderBI);$('#bg').onchange=()=>{fillFV();renderBI()};
@@ -696,6 +713,183 @@ $('#rcgo').onclick=renderRC;$('#ask1').onclick=()=>doAsk($('#q').value);$('#q').
 ['#sp','#sv','#sc2'].forEach(s=>$(s).oninput=renderSC);$('#scadd').onclick=addSC;$('#scclr').onclick=()=>{SC=[];renderSC()};
 $('#rptgo').onclick=buildReport;$('#rptprint').onclick=()=>print();$('#rptk').onclick=exportKPI;$('#rptd').onclick=exportData;
 $('#cl-apply').onclick=doClean;$('#cl-rev').onclick=revertClean;$('#cmth').onchange=corr;$('#tg').onclick=()=>document.querySelector('.side').classList.toggle('hide');
+
+/* ================= v3: assistant-first (chat on every page, commands, FAQ, wizard) ================= */
+const lev=(a,b)=>{const m=a.length,k=b.length;if(Math.abs(m-k)>2)return 3;const d=Array.from({length:m+1},(_,i)=>[i,...Array(k).fill(0)]);for(let j=1;j<=k;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=k;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[m][k]};
+const KW='clear reset restore revert undo save cost price volume region product total average mean trend forecast highest lowest correlation duplicates missing report export filter dark light sample remove clean regression classification explain help scenario dashboard profit revenue outliers recommend predict compare summary insights'.split(' ');
+const fixq=s=>s.replace(/[a-z]{4,}/g,w=>{if(KW.includes(w))return w;const l=w.length>=8?2:1;return KW.find(x=>Math.abs(x.length-w.length)<=l&&lev(x,w)<=l)||w});
+const btn=(label,send)=>`<button class="ghost chip2" data-send="${esc(send)}">${esc(label)}</button>`,opn=(label,id)=>`<button class="ghost chip2" data-open="${id}">${esc(label)}</button>`;
+let WZ=null,PEND=null,BUSY=false,CTX={m:null,kind:null};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function idle(){await wait(80);for(let i=0;i<600&&$('#loader').classList.contains('show');i++)await wait(100)}
+const curView=()=>(document.querySelector('.view.on')||{}).id;
+
+/* ----- entity detection: columns (typo tolerant) and segment values ----- */
+function ents(ql0){const oc=H.slice(0,NC0),toks=ql0.split(/[^a-z0-9_]+/).filter(Boolean);
+const cols=oc.filter(h=>{const hl=h.toLowerCase();return ql0.includes(hl)||toks.some(t=>t.length>=4&&hl.length>=4&&lev(t,hl)<=(hl.length>6?2:1))});
+let seg=null;const stop=['yes','no','true','false','unknown','n/a','na'];
+for(const h of oc.filter(x=>T[x]=='cat'&&new Set(C[x]).size<=30)){for(const v of new Set(C[h])){if(!v||v.length<3||stop.includes(v.toLowerCase()))continue;
+if(new RegExp('(^|[^a-z0-9])'+v.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z0-9]|$)').test(ql0)){seg={col:h,val:v};break}}if(seg)break}return{cols,seg}}
+function canon(ql0,e){let s=ql0;const toks=ql0.split(/[^a-z0-9_]+/).filter(Boolean);e.cols.forEach(h=>{const hl=h.toLowerCase();if(!ql0.includes(hl)){const t=toks.find(t=>t.length>=4&&lev(t,hl)<=(hl.length>6?2:1));if(t)s=s.replace(t,hl)}});return s}
+function pickM(ql,e,R){return e.cols.find(h=>T[h]=='num')||(/revenue|sales|income|turnover/.test(ql)&&R.rev)||(/cost|expense|spend/.test(ql)&&R.cost)||(/profit|earning/.test(ql)&&R.profit)||CTX.m||$('#bm').value||H.slice(0,NC0).find(h=>T[h]=='num')}
+function segStat(kind,m,seg,d){const ix=ALL().filter(i=>C[seg.col][i]===seg.val),v=ix.map(i=>N0[m][i]).filter(isFinite),sum=v.reduce((a,b)=>a+b,0),tot=N0[m].filter(isFinite).reduce((a,b)=>a+b,0),
+ev=`<p class="tip">Evidence: ${esc(m)} where ${esc(seg.col)} = ${esc(seg.val)} (${ix.length} of ${n} rows).</p>`,S=esc(seg.val),M=esc(m);
+if(kind=='average')return`<p>The average ${M} for <b>${S}</b> is <b>${fmt(avg(v))}</b> per record.</p>`+ev;
+if(kind=='count')return`<p><b>${S}</b> has <b>${ix.length}</b> records (${(ix.length/n*100).toFixed(1)}% of all rows).</p>`+ev;
+if(kind=='trend'){if(!d)return'<p>I need a date column to show a trend. None was detected.</p>';const s=series(ix,m,d);if(s.keys.length<2)return`<p>There are fewer than 2 periods for ${S}.</p>`;const ch=s.vals[0]?(s.vals[s.vals.length-1]-s.vals[0])/Math.abs(s.vals[0])*100:null;
+return`<p><b>${S}</b>: ${M} moved from ${fmt(s.vals[0])} (${s.keys[0]}) to ${fmt(s.vals[s.vals.length-1])} (${s.keys[s.keys.length-1]})${ch==null?'':', a change of '+(ch>=0?'+':'')+ch.toFixed(1)+'%'}.</p>`+ev}
+const R=roles(),c=$('#bc').value||R.cost;let mg='';if(c&&c!==m){const cs=ix.map(i=>N0[c][i]).filter(isFinite).reduce((a,b)=>a+b,0);mg=sum?` Margin after ${esc(c)} is ${((sum-cs)/sum*100).toFixed(1)}%.`:''}
+return`<p>Total ${M} for <b>${S}</b> is <b>${fmt(sum)}</b>, which is ${tot?(sum/tot*100).toFixed(1):'-'}% of the overall ${fmt(tot)}.${mg}</p>`+ev}
+
+/* ----- FAQ and glossary ----- */
+const FAQ=[
+['What is R²?','r2 squared determination variation explains','R² shows how much of the ups and downs in your target the model explains. 1.0 is perfect and 0 is no better than guessing the average. Example: R² of 0.80 means about 80% of the variation is explained. Judge it on test data, not training data.'],
+['What is Adjusted R²?','adjusted adj r2 penalises features','Adjusted R² is R² corrected for the number of features. It drops if you add columns that do not really help, so it is fairer when comparing models with different numbers of features.'],
+['What is RMSE?','rmse root mean squared error typical','RMSE is the typical size of the prediction error, in the same units as your target. Smaller is better. It punishes big misses more than small ones.'],
+['What is MAE?','mae mean absolute error','MAE is the average size of the error, ignoring direction, in the same units as your target. Smaller is better.'],
+['What is MAPE?','mape percentage error percent','MAPE is the average error as a percentage of the real value. MAPE of 8% means forecasts are off by about 8% on average. It can mislead when real values are near zero.'],
+['What is sMAPE?','smape symmetric','sMAPE is a percentage error that treats over- and under-forecasts more evenly than MAPE and copes better with small values.'],
+['What are accuracy, precision, recall and F1?','accuracy precision recall f1 score classification','Accuracy is the share of correct predictions. Precision is how many predicted positives were right. Recall is how many real positives were found. F1 balances precision and recall, and is safer than accuracy when classes are uneven.'],
+['How do I read a confusion matrix?','confusion matrix rows columns read','Rows are the real classes and columns are the predicted classes. Numbers on the diagonal are correct predictions. Numbers off the diagonal are mistakes, and show which classes get confused.'],
+['What is overfitting?','overfit overfitting memorise memorize gap train test','Overfitting means a model memorised the training data and does poorly on new data. Warning sign: a much better score on training rows than on test rows. The tool warns you when the gap is large.'],
+['What is data leakage?','leakage leak cheating perfect almost score','Leakage is when a feature secretly contains the answer (for example a column calculated from the target). It gives a suspiciously perfect score that will not hold in real use. The tool warns when a score is almost perfect.'],
+['What is a train/test split?','train test split unseen hold','The data is split into rows used to learn (train, 80%) and rows kept hidden to check the model (test, 20%). Scores on the hidden rows show how it may behave on new data. Time series use the latest points as the test set.'],
+['What does season length mean?','season seasonal length period holt winters repeat','Season length is how many periods before a pattern repeats: 12 for monthly data with a yearly pattern, 7 for daily data with a weekly pattern. Leave it blank to let the tool guess.'],
+['Which models are included?','models list algorithms included available','Regression: Linear, Ridge, Lasso, KNN, Decision Tree, Random Forest, Gradient Boosting. Classification: Logistic, Naive Bayes, KNN, Decision Tree, Random Forest. Time series: Naive, Seasonal Naive, Moving Average, Linear Trend, Exponential Smoothing, Holt, Holt-Winters, AR(3).'],
+['Why are ARIMA, Prophet and XGBoost missing?','arima sarima prophet xgboost lightgbm missing','They need heavy libraries or a Python server, which a single offline page cannot include. They would need a backend version of this tool.'],
+['Which files can I upload?','file files upload types csv excel xlsx json format','CSV, Excel (.xlsx) and JSON (a list of records). You can also open a saved project file (.json) made by this tool.'],
+['Why can I not upload .xls files?','xls old excel unsupported','The old .xls format is a binary format that needs a large library to read offline. In Excel, choose Save As and pick .xlsx or .csv, then upload that.'],
+['Is my data private?','privacy private safe secure server offline upload send','Yes. Everything runs inside your browser. Your file is never uploaded to any server and nothing is sent anywhere. Closing the page clears it unless you save a project file.'],
+['How many rows can it handle?','rows limit large size big mb capacity','Files up to 50 MB can be read. Models train on up to 4,000 randomly chosen rows to stay fast, and the preview shows 50 rows per page.'],
+['What is the data health score?','health score quality calculated','It starts at 100 and loses points for missing values, duplicates, empty or constant columns, inconsistent category spelling, invalid dates and suspicious negatives. The Data Quality page shows the exact formula.'],
+['What are outliers and how are they handled?','outlier outliers iqr cap extreme','Outliers are unusually high or low values. The tool uses the IQR rule (beyond 1.5 times the middle spread). You can keep them, cap them to the limits, or remove those rows.'],
+['What is the difference between correlation and causation?','correlation causation cause association','Correlation means two columns move together. It does not prove one causes the other. This tool labels such results as associations or hypotheses, never as proven causes.'],
+['Pearson or Spearman correlation?','pearson spearman rank straight difference','Pearson measures straight-line relationships. Spearman uses ranks, so it also catches curved but steadily rising or falling patterns and is less affected by outliers.'],
+['What is root cause analysis here?','root cause contribution variance pareto drivers','It compares two periods and splits the change by segment, showing who contributed most (variance and Pareto). It separates observed facts, associations and hypotheses. It cannot confirm true causes.'],
+['What are what-if scenarios?','scenario scenarios whatif simulator slider simulate','Scenarios let you change price, volume and cost by a percentage and see the simulated effect on value, cost and profit. They are calculations from your assumptions, not predictions of real results.'],
+['How do I save my work?','save project work json open restore','Use Save project on the Data Workspace page. It downloads a .json file with your data, settings and chat. Open it later with Open project.'],
+['How do I get a report or PDF?','report pdf print export download','Open Reports, choose the sections, click Generate report, then Print or save as PDF. You can also export KPIs and cleaned data as CSV.'],
+['How do I publish this on GitHub Pages?','github pages publish deploy website host','Upload index.html to your repository, open Settings, then Pages, choose the main branch and root folder, and save. Your site appears at your github.io address after a minute.'],
+['What are acceptance criteria?','acceptance criteria threshold minimum maximum pass fail','They are your own limits (for example minimum R² 0.7, maximum MAPE 15%). The tool marks results PASS, WARNING or FAIL against them, so a result must meet your standard to count as good.'],
+['How is the forecast range calculated?','forecast range interval band confidence','The shaded band is the forecast plus or minus 1.96 times the test RMSE. It is an approximation, not an exact statistical interval.'],
+['Does cleaning change my original data?','cleaning original change undo restore revert','No. The original is kept. Apply cleaning on the Data Quality page, review the history, and use Restore original data any time. You can also ask me to undo it.'],
+['How are KPIs chosen?','kpi kpis formula columns chosen mapping detect','Columns are matched by name (for example sales, revenue, cost, date) and only KPIs your data supports are shown, each with its formula and source columns. Change the mapping on the Business Intelligence page.'],
+['How do I change the theme?','theme dark light mode switch colour color','Use the Theme button in the top bar, or tell me "switch to dark mode".'],
+['What can this tool not do?','limitations limits cannot unable weakness','It cannot read old .xls files, run ARIMA or Prophet, prove causes, or use a real AI model. The assistant works offline by matching your words to built-in calculations.']];
+function faq(ql0,e){const toks=ql0.replace(/²/g,'2').split(/[^a-z0-9]+/).filter(x=>x.length>1),def=/\b(mean|means|meaning|define|definition|stand for|difference)\b|^(what is|what\'s|whats|what are|what does|how do i|how to|how can i|why can|why is|is my|can i|does|which|where)/.test(ql0);
+if(H.length&&/\b(total|average|trend|highest|lowest|top|best|worst|growth|forecast)\b/.test(ql0)&&!/\b(mean|means|meaning|define|stand for)\b/.test(ql0))return null;
+if(e&&(e.cols.length||e.seg)&&!/\b(mean|means|meaning|define|stand for)\b/.test(ql0)&&!/^(what is|what are|define|explain) (a |an )?(r2|mape|rmse|mae|f1)/.test(ql0))return null;
+const sc=FAQ.map(f=>{let s=0;f[1].split(' ').forEach(k=>{if(toks.some(t=>t==k||(t.length>=5&&lev(t,k)<=1)))s++});return[s,f]}).sort((a,b)=>b[0]-a[0]),b=sc[0];
+if(!b||b[0]<(def?1:2))return null;const rel=sc.slice(1,3).filter(x=>x[0]>=1);
+return`<p><b>${esc(b[1][0])}</b></p><p>${b[1][2]}</p>`+(rel.length?'<p class="tip">Related:</p><p>'+rel.map(x=>btn(x[1][0],x[1][0])).join('')+'</p>':'')}
+function help(){return`<p>I can answer questions, explain results and do tasks for you. Try:</p><p><b>Ask</b></p><p>${btn('What is the total sales?','What is the total '+($('#bm').value||'sales')+'?')}${btn('What should management focus on?','What should management focus on?')}${btn('Why did it change?','Why did '+($('#bm').value||'sales')+' change?')}</p><p><b>Do</b></p><p>${btn('Load sample data','Load sample data')}${btn('Clean my data','Clean my data')}${btn('Run a forecast','Forecast '+($('#bm').value||'sales')+' for the next 6 periods')}${btn('Generate the report','Generate the report')}${btn('Dark mode','Switch to dark mode')}</p><p><b>Learn</b></p><p>${btn('What is R²?','What is R²?')}${btn('What is overfitting?','What is overfitting?')}${btn('Is my data private?','Is my data private?')}</p><p>${btn('Help me analyse my data','Help me analyse my data')}</p>`}
+function greet(){return'<p>Hello! I can answer questions about your data, explain results, run analyses and clean data for you.</p><p>'+(H.length?btn('Key insights','Give me the key insights')+btn('Help me analyse my data','Help me analyse my data'):btn('Load sample data','Load sample data')+btn('What file types can I upload?','Which files can I upload?'))+btn('What can you do?','What can you do?')+'</p>'}
+const needData=()=>'<p>I need a dataset first. Upload a CSV, Excel or JSON file on the Data Workspace page, or try the sample.</p><p>'+btn('Load sample data','Load sample data')+opn('Open Data Workspace','s1')+'</p>';
+
+/* ----- explain results ----- */
+function explainResults(){if(!LAST)return'<p>No analysis has been run yet. Say "Run regression on '+esc($('#bm').value||'Sales')+'" or use the Run Analysis page.</p>';
+const L=LAST,k=L.sl,T0=esc(L.target||'the target');let p;
+if(k=='R2')p=`The best model is <b>${esc(L.model)}</b>. On unseen test data its R² is <b>${L.sv}</b>, so it explains about ${Math.max(0,Math.round(L.sv*100))}% of the ups and downs in ${T0}. A typical prediction is off by about ${fmt(L.err)}.`;
+else if(k=='F1')p=`The best model is <b>${esc(L.model)}</b>. On unseen test data its F1 score is <b>${L.sv}</b> (1.0 is perfect). F1 balances catching real cases against raising false alarms.`;
+else p=`The best forecasting method is <b>${esc(L.model)}</b>. On the most recent points it was held out and tested, its forecasts were off by about <b>${esc(L.sv)}</b> on average, with a typical error of ${fmt(L.err)}. The trend ahead looks ${esc(String(L.tv).toLowerCase())}.`;
+let o='<p>'+p+'</p>';if(L.tl=='TOP DRIVER'&&L.tv!='n/a')o+=`<p>The column with the biggest influence is <b>${esc(L.tv)}</b>. This shows association, not proven cause.</p>`;
+o+=(L.checks||[]).map(c=>`<div class="chk ${c[0]}">[${{pass:'PASS',warn:'WARNING',fail:'FAIL'}[c[0]]}] ${esc(c[1])}</div>`).join('');
+o+=L.status=='PASS'?'<p><b>What next:</b> the result meets your criteria. Try what-if scenarios or generate the report.</p>':L.status=='CAUTION'?'<p><b>What next:</b> read the warnings above before relying on this. More rows or fewer suspicious columns may help.</p>':'<p><b>What next:</b> the result does not meet your criteria, so do not rely on it yet. Try different columns, clean the data, or lower the limit only if that is justified.</p>';
+return o+'<p>'+opn('Open Results','s5')+btn('What is '+(k=='R2'?'R²':k=='F1'?'F1':'MAPE')+'?','What is '+(k=='R2'?'R²':k=='F1'?'F1':'MAPE')+'?')+btn('Generate the report','Generate the report')+'</p>'}
+
+/* ----- running analyses from chat ----- */
+async function runTask(task,target,hor){$('#task').value=task;$('#task').onchange();if(![...$('#target').options].some(o=>o.value==target))return`<p>I cannot use "${esc(target)}" as the target for this kind of analysis.</p>`;
+$('#target').value=target;$('#target').onchange();
+if(task=='ts'){const d=roles().date;if(!d)return'<p>Forecasting needs a date column and I could not find one. Try "predict a number" instead.</p>';$('#date').value=d;if(hor)$('#hor').value=hor}
+$('#err2').textContent='';$('#run').click();await idle();if($('#err2').textContent)return'<p>'+esc($('#err2').textContent)+'</p><p>'+opn('Open Run Analysis','s4')+'</p>';
+return`<p>Done. I ran ${task=='ts'?'a forecast':task=='reg'?'a regression':'a classification'} for <b>${esc(target)}</b>.</p>`+explainResults()}
+function targetChips(task){const R=roles(),oc=H.slice(0,NC0),L=task=='cls'?oc.filter(h=>T[h]=='cat'&&new Set(C[h]).size>=2&&new Set(C[h]).size<=15):oc.filter(h=>T[h]=='num');
+return L.slice(0,8).map(h=>btn(h,'§target:'+task+':'+h)).join('')}
+async function token(t){const p=t.slice(1).split(':');
+if(p[0]=='goal'){const g=p[1],R=roles();if(g=='ts'){if(!R.date)return'<p>Forecasting needs a date column and I could not find one.</p><p>'+btn('Predict a number instead','§goal:reg')+'</p>'}
+if(g=='why'){const m=$('#bm').value;return answer('Why did '+m+' change?')+'<p>'+opn('Open Root Cause page','rc')+'</p>'}
+if(g=='explore')return'<p>Here is what stands out:</p>'+insights().map(x=>'<p>'+x+'</p>').join('')+'<p>'+opn('Open Business Intelligence','bi')+btn('What should management focus on?','What should management focus on?')+'</p>';
+return`<p>Which column do you want to ${g=='ts'?'forecast':g=='reg'?'predict':'classify'}?</p><p>${targetChips(g)||'No suitable column was found.'}</p>`}
+if(p[0]=='target')return await runTask(p[1],p.slice(2).join(':'),p[1]=='ts'?6:null);return'<p>Sorry, I did not understand that.</p>'}
+function wizardStart(){return'<p>Let us find the right analysis. What do you want to do?</p><p>'+btn('Forecast over time','§goal:ts')+btn('Predict a number','§goal:reg')+btn('Predict a category','§goal:cls')+btn('Find why something changed','§goal:why')+btn('Just explore my data','§goal:explore')+'</p>'}
+
+/* ----- commands ----- */
+const PAGES=[['dash',/dashboard|home page|overview page/],['s1',/workspace|upload page|data page/],['s2',/quality|profile page/],['bi',/business intelligence|\bbi\b|kpi page/],['ask',/analyst page|chat page/],['rc',/root cause/],['s3',/correlation/],['s4',/run analysis|analysis page/],['s5',/results?\b/],['sc',/scenario|what-?if/],['rec',/recommendation/],['rep',/report/]];
+function parseScenario(ql){const o={};for(const k of ['price','volume','cost']){const m=ql.match(new RegExp('(?:(increase|raise|grow|rise|decrease|reduce|cut|drop|lower|fall|decline)\\w*\\s+(?:the\\s+)?)?'+k+'s?\\s*(?:by|of|to|at|is|=)?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*%?'));if(m){let v=parseFloat(m[2]);if(m[1]&&/decrease|reduce|cut|drop|lower|fall|decline/.test(m[1])&&v>0)v=-v;o[k]=v}}return o}
+function parseDates(ql){const r=[...ql.matchAll(/\b(20\d\d|19\d\d)(?:-(\d\d))?\b/g)];if(!r.length)return null;const st=x=>`${x[1]}-${x[2]||'01'}-01`,en=x=>x[2]?`${x[1]}-${x[2]}-${pad(new Date(Date.UTC(+x[1],+x[2],0)).getUTCDate())}`:`${x[1]}-12-31`;return[st(r[0]),en(r[r.length-1])]}
+async function act(ql0,ql){const e=H.length?ents(ql0):{cols:[],seg:null};let m;
+if(/\b(go to|open|take me to|navigate to|switch to)\b/.test(ql)&&!/dark|light/.test(ql)){const pg=PAGES.find(p=>p[1].test(ql));if(pg){go(pg[0]);return`<p>Opening ${esc(TITLES[pg[0]][0])}.</p>`}}
+if(/\b(dark|light)\b/.test(ql)&&/(mode|theme|switch|turn|use|enable|change|make)/.test(ql)){const t=/dark/.test(ql)?'dark':'light';theme(t);return`<p>Switched to ${t} mode.</p>`}
+if(/(load|use|try|open|give me|start with)\b.*\b(sample|demo|example)/.test(ql)){$('#sample').click();await wait(150);return`<p>Loaded the sample sales data: <b>${n}</b> rows and <b>${NC0}</b> columns.</p><p>${btn('Key insights','Give me the key insights')}${btn('Help me analyse my data','Help me analyse my data')}${opn('Open Business Intelligence','bi')}</p>`}
+if(/help me (analy[sz]e|with my data|get started)|guide me|where (do i|should i) start|getting started|walk me through/.test(ql))return H.length?wizardStart():needData();
+if(/explain.*(result|model|analysis|output)|what do (these|the) results mean|interpret/.test(ql))return explainResults();
+if(/(save|download).*(project|work)/.test(ql)){if(!H.length)return needData();saveProject();return'<p>Your project file is downloading. Open it later with "Open project" on the Data Workspace page.</p>'}
+if(/export.*(chat|conversation)|(download|save).*(chat|conversation)/.test(ql)){exportChat();return'<p>The conversation is downloading as a text file.</p>'}
+if(/export.*kpi|download.*kpi/.test(ql)){if(!H.length)return needData();exportKPI();return'<p>The KPI file is downloading as CSV.</p>'}
+if(/export.*(data|csv)|download.*(data|csv)/.test(ql)){if(!H.length)return needData();exportData();return'<p>The data file is downloading as CSV.</p>'}
+if(/(generate|create|make|build|prepare|write)\b.*\breport|print.*report|pdf/.test(ql)){if(!H.length)return needData();buildReport();go('rep');return'<p>I generated the report. Use "Print or save as PDF" on this page to save it.</p>'}
+if(/(remove|delete|clear)\b.*\b(dataset|my data|the data|file)/.test(ql)&&!/duplicate|missing|outlier/.test(ql)){if(!H.length)return needData();PEND={run:async()=>{clearAll();return'<p>The dataset was removed. Your original file on your computer is untouched.</p>'}};return'<p>This will remove the current dataset from the workspace (your original file is not changed). Do you want to continue?</p><p>'+btn('Yes, remove it','yes')+btn('No, cancel','no')+'</p>'}
+if(/(undo|restore|revert).*(clean|change|original|data)?|original data/.test(ql)&&/(undo|restore|revert)/.test(ql)){if(!H.length)return needData();if(!LOGS.length)return'<p>There is nothing to undo. No cleaning has been applied.</p>';revertClean();return'<p>Restored the original uploaded data.</p>'}
+if(/\b(clean|fix|tidy|deduplicate|dedupe|fill|impute|standardi[sz]e|remove|cap)\b.*(data|duplicate|missing|outlier|spelling|spaces|case|categor|number|value|everything|dataset)|^clean\b/.test(ql)&&!/report/.test(ql)){if(!H.length)return needData();
+const all=/clean (my |the )?(data|dataset|everything|up)|^clean\b|tidy/.test(ql)&&!/duplicate|missing|outlier|spelling/.test(ql),o={trim:all||/spelling|spaces|case|standardi|inconsistent/.test(ql),dup:all||/duplicate|dedup/.test(ql),num:all||/(missing|fill|impute).*(number|value|numeric)|missing values|fill missing/.test(ql)&&!/categor/.test(ql)?(/\bmean|average\b/.test(ql)?'mean':/zero|\b0\b/.test(ql)?'zero':'median'):'none',cat:all||/categor|text/.test(ql)&&/missing|fill/.test(ql)?'mode':'none',out:/outlier/.test(ql)?'cap':'none'};
+const steps=[o.trim&&'standardise spelling, case and spaces in category columns',o.dup&&'remove duplicate rows',o.num!='none'&&'fill missing numbers with the '+(o.num=='zero'?'value 0':o.num),o.cat!='none'&&'fill missing categories with the most common value',o.out!='none'&&'cap outliers to the IQR limits'].filter(Boolean);
+if(!steps.length)return'<p>What would you like to clean? For example: "remove duplicates", "fill missing numbers with the median", "fix spelling in categories", "cap outliers" or "clean my data".</p>';
+PEND={run:async()=>{$('#cl-trim').checked=!!o.trim;$('#cl-dup').checked=!!o.dup;$('#cl-num').value=o.num;$('#cl-cat').value=o.cat;$('#cl-out').value=o.out;const b=LOGS.length;doClean();return'<p>Done:</p><ul>'+LOGS.slice(b).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>'+btn('Undo this','Undo the cleaning')+opn('Open Data Quality','s2')+'</p>'}};
+return'<p>I will '+steps.join(', then ')+'. Your original data is kept and you can undo this. Shall I go ahead?</p><p>'+btn('Yes, do it','yes')+btn('No, cancel','no')+'</p>'}
+if(/(clear|remove|reset|drop)\b.*\bfilter/.test(ql)||/show (me )?(all|everything)\b/.test(ql)&&H.length){if(!H.length)return needData();$('#bf1').value='';$('#bf2').value='';$('#bfv').value='';renderBI();return'<p>Filters cleared. The Business Intelligence page shows all rows again.</p>'}
+if(/\b(filter|only|just|restrict|limit)\b/.test(ql)&&H.length&&(e.seg||parseDates(ql))){let msg=[];if(e.seg&&[...$('#bg').options].some(o=>o.value==e.seg.col)){$('#bg').value=e.seg.col;fillFV();$('#bfv').value=e.seg.val;msg.push(esc(e.seg.col)+' = '+esc(e.seg.val))}
+const dr=parseDates(ql);if(dr&&$('#bd').value){$('#bf1').value=dr[0];$('#bf2').value=dr[1];msg.push('dates '+dr[0]+' to '+dr[1])}
+if(!msg.length)return'<p>I could not apply that filter to this dataset.</p>';renderBI();const b=biCalc();return`<p>Filter applied: ${msg.join(', ')}. ${b?b.K.slice(0,3).map(k=>esc(k.l.toLowerCase())+' <b>'+esc(k.v)+'</b>').join(', ')+'.':''}</p><p>${opn('Open Business Intelligence','bi')}${btn('Clear filters','Clear filters')}</p>`}
+if(/^scenario\b|(save|add|create|run|simulate|try|set)\b.*\b(scenario|what-?if)|(increase|raise|reduce|decrease|cut|drop|lower)\b.*\b(price|volume|cost)|what if\b.*\b(price|volume|cost)/.test(ql)){if(!H.length)return needData();const s=parseScenario(ql);if(!Object.keys(s).length)return'<p>Tell me the change, for example: "scenario price +10% volume +5% cost -2%".</p>';
+const cl=(v,a)=>Math.max(-a,Math.min(a,v));if('price' in s)$('#sp').value=cl(s.price,30);if('volume' in s)$('#sv').value=cl(s.volume,50);if('cost' in s)$('#sc2').value=cl(s.cost,30);renderSC();const x=scCalc();if(!x)return needData();addSC();const dv=x.r2-x.R,dp=x.c2==null?null:(x.r2-x.c2)-(x.R-x.Cc);
+return`<p>Scenario saved (price ${$('#sp').value}%, volume ${$('#sv').value}%, cost ${$('#sc2').value}%): ${esc(x.b.m)} would change by <b>${dv>=0?'+':''}${fmt(dv)}</b> (${x.R?(dv/Math.abs(x.R)*100).toFixed(1):'-'}%)${dp==null?'':' and profit by <b>'+(dp>=0?'+':'')+fmt(dp)+'</b>'}. This is a simulation based on your assumptions.</p><p>${opn('Open Scenarios','sc')}</p>`}
+const wantRun=/(run|do|build|train|fit|perform|create|make)\b.*\b(regression|classification|forecast|time series|prediction|model)|^(predict|forecast|classify)\b|\b(forecast|predict|classify)\b.*\b(next|future|for|of)\b/.test(ql)&&!/what is|explain|define|mean|difference/.test(ql);
+if(wantRun){if(!H.length)return needData();const task=/forecast|time series|next \d|future/.test(ql)?'ts':/classif|category|churn/.test(ql)?'cls':'reg';
+const R=roles();let tgt=e.cols.find(h=>task=='cls'?T[h]=='cat':T[h]=='num')||(task!='cls'&&(/revenue|sales|income/.test(ql)&&R.rev||/cost|expense/.test(ql)&&R.cost||/profit/.test(ql)&&R.profit));
+if(!tgt)return`<p>Which column do you want to ${task=='ts'?'forecast':task=='reg'?'predict':'classify'}?</p><p>${targetChips(task)||'No suitable column was found.'}</p>`;
+const hm=ql.match(/(?:next|for)\s+(\d+)/);return await runTask(task,tgt,hm?+hm[1]:6)}
+if(/(data quality|health score|how clean|any problems|check (my )?data)/.test(ql)&&!(/health score/.test(ql)&&/^(what is|what does|how is|explain|define)/.test(ql0))){if(!H.length)return needData();const s=STAT;return`<p>The data health score is <b>${s.score}/100</b>. There are ${s.mc} missing cells and ${s.dup} duplicate rows.</p>`+(qHtml(s.q,(c,t)=>`<div class="chk ${c}">${t}</div>`)||'<div class="chk pass">No structural problems found.</div>')+'<p>'+(s.mc||s.dup||Object.values(s.q).some(a=>a.length)?btn('Clean my data','Clean my data'):'')+opn('Open Data Quality','s2')+'</p>'}
+if(/(key )?insights|summari[sz]e|what is happening|describe my data|tell me about my data|overview of/.test(ql)){if(!H.length)return needData();return'<p>Here is what stands out:</p>'+(insights().map(x=>'<p>'+x+'</p>').join('')||'<p>I need a numeric column to find insights.</p>')+'<p>'+opn('Open Business Intelligence','bi')+btn('What should management focus on?','What should management focus on?')+'</p>'}
+return null}
+
+/* ----- main brain ----- */
+async function handle(q){const q0=q.trim(),ql0=q0.toLowerCase(),ql=fixq(ql0);
+if(q0[0]=='§')return await token(q0);
+if(PEND){if(/^(yes|y|yeah|yep|confirm|ok|okay|sure|do it|go ahead|proceed)\b/.test(ql0)){const p=PEND;PEND=null;return await p.run()}if(/^(no|n|nope|cancel|stop|never mind|don'?t)\b/.test(ql0)){PEND=null;return'<p>Okay, I cancelled that. Nothing was changed.</p>'}PEND=null}
+if(/^(hi|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(ql0))return greet();
+if(/^(thanks|thank you|thx|great|nice|cool)\b/.test(ql0))return'<p>You are welcome. Ask me anything else, or say "what can you do?" for ideas.</p>';
+const a=await act(ql0,ql);if(a)return a;
+if(/what can you do|capabilit|commands|how do i use (this|you)|^help\b|\bwhat do you do\b/.test(ql))return help();
+const e=H.length?ents(ql0):{cols:[],seg:null},f=faq(ql0,e);if(f)return f;
+if(!H.length)return needData();return dataAnswer(q0,ql0,ql,e)}
+function dataAnswer(q0,ql0,ql,e){const R=roles(),kind=/average|mean/.test(ql)?'average':/how many|count|records|rows/.test(ql)?'count':/trend|growth|over time|monthly/.test(ql)?'trend':/total|sum|how much/.test(ql)?'total':null,
+follow=/^(and|what about|how about|also|same for)\b/.test(ql0)||(ql0.split(/\s+/).length<=3&&!!e.seg),m=pickM(ql,e,R),d=$('#bd').value||R.date;
+if(!m)return'<p>This dataset has no numeric column, so I cannot calculate totals or trends.</p>';
+if(e.seg&&(kind||follow||!/highest|lowest|top|best|worst|why|correlat|forecast|focus|recommend/.test(ql))){const k=kind||(follow&&CTX.kind)||'total';CTX.kind=k;CTX.m=m;return segStat(k,m,e.seg,d)+'<p>'+btn('Trend for '+e.seg.val,'What is the trend of '+m+' for '+e.seg.val+'?')+btn('Why did '+m+' change?','Why did '+m+' change?')+'</p>'}
+if(kind){CTX.kind=kind;CTX.m=m}else if(e.cols.some(h=>T[h]=='num'))CTX.m=m;
+let r=answer(fixq(canon(ql0,e)));if(r.includes('I could not match')){const toks=ql0.replace(/²/g,'2').split(/[^a-z0-9]+/).filter(x=>x.length>2),s=FAQ.map(f=>[toks.filter(t=>f[1].split(' ').some(k=>k==t||(t.length>=5&&lev(t,k)<=1))).length+toks.filter(t=>f[0].toLowerCase().includes(t)).length,f]).sort((x,y)=>y[0]-x[0]).filter(x=>x[0]>0).slice(0,3);
+return'<p>I am not sure I understood that. Did you mean one of these?</p><p>'+s.map(x=>btn(x[1][0],x[1][0])).join('')+btn('What can you do?','What can you do?')+'</p>'}
+return r+'<p>'+btn('Trend of '+m,'What is the trend of '+m+'?')+btn('What drives '+m+'?','What drives '+m+'?')+'</p>'}
+
+/* ----- chat UI ----- */
+function suggestions(){const v=curView(),m=$('#bm').value||'sales',g=$('#bg').value;if(!H.length)return['Load sample data','What can you do?','Which files can I upload?','Help me analyse my data'];
+const by={dash:['Give me the key insights','What should management focus on?','Check my data quality','Help me analyse my data'],s1:['Check my data quality','Clean my data','Give me the key insights'],s2:['Remove duplicates','Fill missing numbers with the median','What is the data health score?','Undo the cleaning'],bi:[`What is the total ${m}?`,g?`Which ${g} has the highest ${m}?`:'',`What is the trend of ${m}?`,'Clear filters'],rc:[`Why did ${m} change?`,'What is root cause analysis here?'],s3:[`What drives ${m}?`,'Pearson or Spearman correlation?'],s4:[`Run a regression on ${m}`,`Forecast ${m} for the next 6 periods`,'Which models are included?'],s5:['Explain these results','What is overfitting?','Generate the report'],sc:['Scenario price +10% volume +5%','What are what-if scenarios?'],rec:['What should management focus on?','Generate the report'],rep:['Generate the report','Export KPIs','Export the data']};
+return(by[v]||by.dash).filter(Boolean)}
+function renderChips(){const h=suggestions().map(s=>btn(s,s)).join('');['#chips','#fchips'].forEach(s=>{const e=$(s);if(e)e.innerHTML=h})}
+function renderChat(){const h=CHAT.map(c=>`<div class="bub me">${esc(c.q)}</div><div class="bub ai">${c.a}</div>`).join('')||'<p class="tip">Hi! I can answer questions about your data, explain results, run analyses and clean data for you. Tap a suggestion or type below.</p>';
+['#chat','#fchat'].forEach(s=>{const e=$(s);if(e){e.innerHTML=h;e.scrollTop=e.scrollHeight}});renderChips()}
+function renderAsk(){renderChat()}
+function openChat(){if(curView()!='ask'){$('#fpanel').classList.add('show');$('#fab').classList.remove('pulse');$('#fab').setAttribute('aria-expanded','true')}}
+async function say(q,label){q=(q||'').trim();if(!q||BUSY)return;BUSY=true;openChat();const ent={q:label||q,a:'<span class="tip">Working on it...</span>'};CHAT.push(ent);renderChat();
+try{ent.a=await handle(q)}catch(err){ent.a='<p>Sorry, that did not work: '+esc(err.message)+'</p>'}BUSY=false;['#q','#fq'].forEach(s=>{const e=$(s);if(e)e.value=''});renderChat()}
+function doAsk(q){say(q)}
+function clearChat(){CHAT=[];WZ=null;PEND=null;CTX={m:null,kind:null};renderChat()}
+function exportChat(){const t=CHAT.map(c=>{const d=document.createElement('div');d.innerHTML=c.a.replace(/<\/(p|li|div)>/g,'\n');return'You: '+c.q+'\nAssistant: '+d.textContent.trim()}).join('\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t||'(empty conversation)'],{type:'text/plain'}));a.download='conversation.txt';a.click()}
+['#chat','#fchat','#chips','#fchips'].forEach(s=>$(s).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.send!==undefined)say(b.dataset.send,b.textContent);else if(b.dataset.open){go(b.dataset.open)}}));
+$('#fab').onclick=()=>{const p=$('#fpanel');p.classList.toggle('show');$('#fab').classList.remove('pulse');$('#fab').setAttribute('aria-expanded',p.classList.contains('show'));if(p.classList.contains('show')){renderChat();$('#fq').focus()}};
+$('#fx').onclick=()=>{$('#fpanel').classList.remove('show');$('#fab').setAttribute('aria-expanded','false')};
+$('#fsend').onclick=()=>say($('#fq').value);$('#fq').onkeydown=e=>{if(e.key=='Enter')say($('#fq').value)};$('#fclr').onclick=clearChat;$('#fexp').onclick=exportChat;$('#askclr').onclick=clearChat;
+renderChat();
 
 $('#dt').value=new Date().toISOString().slice(0,10);let PT;
 addEventListener('beforeprint',()=>{$('#phead').innerHTML=`<h2>${esc($('#pj').value||'Analysis report')}</h2><p>Client: ${esc($('#cl').value||'-')} | Prepared by: ${esc($('#pb').value||'-')} | Date: ${esc($('#dt').value)} | Revision: ${esc($('#rv').value||'-')}</p><p>${esc($('#pr').value)}</p><p>File: ${esc(FN)} | Built by Rohit Chausali</p>`;PT=document.documentElement.dataset.theme;if(PT=='dark')theme('light')});
