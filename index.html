@@ -3,43 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Business Analyst Studio – by Rohit Chausali</title>
+<title>AI Business Analyst Studio 2.0 – by Rohit Chausali</title>
 <meta name="description" content="Upload a CSV or Excel file and run time series, regression and classification models in your browser. Works offline.">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--p:#F97316;--bg:#F4F0EB;--side:#FFFFFF;--sf:#ECE8E3;--tx:#1F2937;--mu:#6B7280;--bd:#D9D3CC;--ok:#16a34a;--wa:#d97706;--er:#dc2626;--sh:0 4px 14px #0002}
+[data-theme=dark]{--p:#FB923C;--bg:#121212;--side:#1A1A1A;--sf:#1F1F1F;--tx:#F3F4F6;--mu:#9CA3AF;--bd:#2E2E2E;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+.app{display:flex;min-height:100vh}
+.side{width:212px;flex:none;background:var(--side);border-right:1px solid var(--bd);display:flex;flex-direction:column;padding:14px 10px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 16px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#FF8A00,#F97316);color:#fff;font-weight:800;display:grid;place-items:center}
+.brand b{display:block;font-size:.85rem;letter-spacing:.04em;line-height:1.2}
+.brand small{color:var(--mu);font-size:.72rem}
+#nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:1px solid transparent;border-radius:10px;padding:10px 12px;margin-bottom:4px;font-weight:500}
+#nav button:hover{background:#f973161a}
+#nav button.act{background:#f9731626;border-color:var(--p);color:var(--p)}
+.sfoot{margin-top:auto;color:var(--mu);font-size:.72rem;padding:10px 6px 0;border-top:1px solid var(--bd)}
+.main{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 22px;background:var(--side);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:3}
+.top h1{font-size:1.1rem;margin:0}
+.top p{margin:0;font-size:.78rem;color:var(--mu)}
+.acts{display:flex;gap:8px}
+main{padding:18px 22px;max-width:1200px}
+h2{font-size:1rem;margin:0 0 10px}
+.view{display:none}
+.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi span{display:block;font-size:.68rem;letter-spacing:.08em;color:var(--mu)}
+.kpi b{font-size:1.5rem;display:block}
+.kpi small{font-size:.8rem;color:var(--mu);margin-left:4px;font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.chk{padding:9px 12px;border-radius:10px;border:1px solid;margin-bottom:8px;font-size:.85rem}
+.chk.pass{color:var(--ok);background:#16a34a1a;border-color:#16a34a66}
+.chk.info{color:var(--p);background:#f973161a;border-color:#f9731666}
+.chk.warn{color:var(--wa);background:#d977061f;border-color:#d9770677}
+button,select,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--side);color:var(--tx)}
+button{cursor:pointer;background:linear-gradient(180deg,#FF7A1A,#F97316);color:#fff;border:0;font-weight:600}
+button:hover{filter:brightness(1.08)}
+button.ghost{background:var(--side);color:var(--tx);border:1px solid var(--bd)}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.drop{border:2px dashed var(--p);border-radius:12px;padding:34px 16px;text-align:center;cursor:pointer;margin-bottom:10px}
+.drop.over{background:#f973161f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:4px}
+select,input{width:100%}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:6px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--p)}
+tr[data-i]{cursor:pointer}
+tr[data-i]:hover{background:#f973161a}
+.badge{padding:2px 8px;border-radius:10px;color:#fff;font-size:.75rem}
+.g{background:var(--ok)}.y{background:var(--wa)}.r{background:var(--er)}
+canvas{width:100%;height:300px;display:block}
+.tip{color:var(--mu);font-size:.85rem;margin:6px 0}
+.hide{display:none}
+#loader{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;gap:16px}
+#loader.show{display:flex}
+#lt{font-size:clamp(1.4rem,6vw,3rem);font-weight:800;color:var(--p);letter-spacing:.12em;text-shadow:0 0 18px #f9731688;min-height:1.3em;white-space:pre}
+#lt::after{content:"|";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bar{width:min(320px,70vw);height:4px;background:var(--bd);overflow:hidden;border-radius:4px}
+.bar i{display:block;width:40%;height:100%;background:var(--p);animation:mv 1.2s infinite}
+@keyframes mv{from{margin-left:-40%}to{margin-left:100%}}
+@media(prefers-reduced-motion:reduce){.bar i,#lt::after{animation:none}}
+@media(max-width:800px){.app{flex-direction:column}.side{width:100%;height:auto;position:static;border-right:0;border-bottom:1px solid var(--bd)}#nav{display:flex;gap:4px;overflow-x:auto}#nav button{width:auto;white-space:nowrap;margin:0}.sfoot{display:none}.top{position:static;padding:10px 14px}main{padding:14px}}
+.chk.fail{color:var(--er);background:#dc26261a;border-color:#dc262677}
+.phead{display:none}
+@media print{
+:root,[data-theme=dark]{--bg:#fff;--sf:#fff;--side:#fff;--tx:#000;--mu:#555;--bd:#ccc}
+body{background:#fff}
+.side,.top,button,.tip,#loader,.chk .tip{display:none!important}
+.view{display:none!important}.view.on{display:block!important}.phead{display:block!important}.rptbox{border:0}
+.card{box-shadow:none;border:0;padding:0}
+.tw{overflow:visible}
+tr[data-i]{cursor:auto}
+}
+
+.side{overflow-y:auto}
+.chip{padding:4px 10px;border:1px solid var(--bd);border-radius:20px;font-size:.78rem;color:var(--mu);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi em.fm{display:block;font-style:normal;font-size:.68rem;color:var(--mu);margin-top:4px;line-height:1.3}
+input[type=checkbox]{width:auto;margin-right:6px}
+label.ck{display:flex;align-items:center;color:var(--tx);margin:0}
+input[type=range]{padding:0;accent-color:var(--p)}
+.chatbox{max-height:420px;overflow-y:auto;margin:10px 0}
+.bub{padding:10px 14px;border-radius:12px;margin:8px 0;max-width:92%}
+.bub p{margin:4px 0}
+.bub.me{background:linear-gradient(180deg,#FF7A1A,#F97316);color:#fff;margin-left:auto;width:fit-content}
+.bub.ai{background:var(--side);border:1px solid var(--bd)}
+.chip2{margin:0 6px 6px 0;font-size:.8rem;padding:5px 10px}
+.rec{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--side)}
+.rec p{margin:4px 0}
+h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
+.rt{margin-bottom:16px}
+.rt h2{border-bottom:1px solid var(--bd);padding-bottom:4px}
+
+</style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST</b><small>by Rohit Chausali</small></div></div>
+<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST 2.0</b><small>by Rohit Chausali</small></div></div>
 <nav id="nav">
 <button data-go="dash">📊 Dashboard</button>
-<button data-go="s1">📁 Upload Data</button>
-<button data-go="s2">🧾 Data Profile</button>
-<button data-go="s3">📈 Correlations</button>
+<button data-go="s1">📁 Data Workspace</button>
+<button data-go="s2">🧾 Data Quality</button>
+<button data-go="bi">📈 Business Intelligence</button>
+<button data-go="ask">💬 AI Analyst</button>
+<button data-go="rc">🔎 Root Cause</button>
+<button data-go="s3">🔗 Correlations</button>
 <button data-go="s4">⚙️ Run Analysis</button>
 <button data-go="s5">🏆 Results</button>
+<button data-go="sc">🎛️ Scenarios</button>
+<button data-go="rec">✅ Recommendations</button>
+<button data-go="rep">📄 Reports</button>
 </nav>
 <div class="sfoot">Regression · Classification · Time series · Works offline</div>
 </aside>
 <div class="main">
-<div class="top"><div><h1 id="vt">Dashboard</h1><p id="vs"></p></div>
-<div class="acts"><button class="ghost" id="th" aria-label="Switch light or dark theme">🌙 Theme</button><button id="toprun">▶ Run analysis</button></div></div>
+<div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="ghost" id="tg" aria-label="Show or hide the sidebar">☰</button><div><h1 id="vt">Dashboard</h1><p id="vs"></p></div></div>
+<div class="acts"><span class="chip" id="ds">No dataset</span><button class="ghost" id="th" aria-label="Switch light or dark theme">🌙 Theme</button><button id="toprun">▶ Run analysis</button></div></div>
 <main>
 
 <section class="view on" id="dash"><div class="kpis" id="kpis"></div>
-<div class="two"><div class="card"><h2>Dataset Summary</h2><div id="sum"></div></div><div class="card"><h2>Data Checks</h2><div id="chk"></div></div></div></section>
+<div class="two"><div class="card"><h2>Dataset Summary</h2><div id="sum"></div></div><div class="card"><h2>Data Checks</h2><div id="chk"></div></div></div>
+<div class="two"><div class="card"><h2>Key Insights</h2><div id="ins"></div></div><div class="card"><h2>Top Recommendations</h2><div id="drec"></div></div></div></section>
 
 <section class="view" id="s1"><div class="card"><h2>Project information</h2><div class="grid">
 <div><label for="pj">Project name</label><input id="pj"></div><div><label for="cl">Client</label><input id="cl"></div><div><label for="pb">Prepared by</label><input id="pb" value="Rohit Chausali"></div><div><label for="dt">Date</label><input id="dt" type="date"></div><div><label for="rv">Revision</label><input id="rv" value="R0"></div><div><label for="pr">Business problem</label><input id="pr" placeholder="e.g. Forecast monthly sales"></div></div></div><div class="card"><h2>Upload your data</h2>
-<div class="drop" id="drop" tabindex="0">Drop a CSV or Excel (.xlsx) file here, or click to browse</div>
-<input type="file" id="file" accept=".csv,.txt,.xlsx" hidden>
+<div class="drop" id="drop" tabindex="0">Drop a CSV, Excel (.xlsx) or JSON file here, or click to browse</div>
+<input type="file" id="file" accept=".csv,.txt,.xlsx,.json" hidden>
 <div class="grid"><div id="shw" class="hide"><label for="sheet">Excel sheet</label><select id="sheet"></select></div></div>
 <p id="err" class="tip" role="alert"></p>
 <button class="ghost" id="sample">Try sample data</button>
-<p class="tip">Your file never leaves this device. Everything runs in the browser.</p></div></section>
+<p class="tip">Your file never leaves this device. Everything runs in the browser and nothing is sent to any server.</p></div>
+<div class="card" id="wsp"></div></section>
 
-<section class="view" id="s2"><div class="card"><h2>Data profile</h2><div id="prof"><p class="tip">Upload a file to see its profile.</p></div></div></section>
-<section class="view" id="s3"><div class="card"><h2>Correlations (numeric columns)</h2><div id="eda" class="tw"><p class="tip">Upload a file to see correlations.</p></div></div></section>
+<section class="view" id="s2"><div class="card"><h2>Cleaning</h2><p class="tip">Your original data is always kept. Apply cleaning, review the history, and restore the original at any time.</p><div class="grid">
+<div><label><input type="checkbox" id="cl-trim"> Fix spaces and inconsistent spelling or case in categories</label></div>
+<div><label><input type="checkbox" id="cl-dup"> Remove duplicate rows</label></div>
+<div><label for="cl-num">Missing numbers</label><select id="cl-num"><option value="none">Leave as is</option><option value="median">Fill with median</option><option value="mean">Fill with mean</option><option value="zero">Fill with 0</option></select></div>
+<div><label for="cl-cat">Missing categories</label><select id="cl-cat"><option value="none">Leave as is</option><option value="mode">Fill with most common</option><option value="unk">Fill with "Unknown"</option></select></div>
+<div><label for="cl-out">Outliers (IQR rule)</label><select id="cl-out"><option value="none">Leave as is</option><option value="cap">Cap to limits</option></select></div></div>
+<button id="cl-apply">Apply cleaning</button> <button class="ghost" id="cl-rev">Restore original data</button><div id="clogout"></div></div>
+<div class="card"><h2>Data profile</h2><div id="prof"><p class="tip">Upload a file to see its profile.</p></div></div></section>
+<section class="view" id="s3"><div class="card"><h2>Correlations (numeric columns)</h2><div class="grid"><div><label for="cmth">Method</label><select id="cmth"><option value="p">Pearson (straight-line)</option><option value="s">Spearman (rank-based)</option></select></div></div><div id="eda" class="tw"><p class="tip">Upload a file to see correlations.</p></div></div></section>
 
 <section class="view" id="s4"><div class="card"><h2>Choose the analysis</h2>
 <div class="grid">
@@ -65,10 +176,533 @@
 <p id="err2" class="tip" role="alert"></p></div></section>
 
 <section class="view" id="s5"><div class="phead" id="phead"></div><div class="card"><h2>Results</h2><div id="res"><p class="tip">Run an analysis to see results here.</p></div></div></section>
+
+<section class="view" id="bi"><div class="card"><h2>Business Intelligence</h2><div class="grid">
+<div><label for="bm">Main value column (revenue, sales...)</label><select id="bm"></select></div>
+<div><label for="bc">Cost column (optional)</label><select id="bc"></select></div>
+<div><label for="bd">Date column</label><select id="bd"></select></div>
+<div><label for="bg">Segment column</label><select id="bg"></select></div>
+<div><label for="bf1">From date</label><input type="date" id="bf1"></div>
+<div><label for="bf2">To date</label><input type="date" id="bf2"></div>
+<div><label for="bfv">Segment filter</label><select id="bfv"></select></div></div>
+<p class="tip">Columns were matched by name. Check them, and clear the cost column if it is not a real cost. Every KPI shows its formula and source columns.</p></div>
+<div class="kpis" id="bik"></div>
+<div class="two"><div class="card"><canvas id="cb1"></canvas></div><div class="card"><canvas id="cb2"></canvas></div></div>
+<div class="card"><h2>Segment performance</h2><div id="bit" class="tw"></div></div></section>
+
+<section class="view" id="ask"><div class="card"><h2>AI Business Analyst (offline)</h2><p class="tip">Answers come from real calculations on your data. No external AI is used and your data stays on this device, so questions should mention a column name or ask about totals, top or lowest segments, trends, reasons for a change, correlations, forecasts or what to focus on.</p><div id="chips"></div><div id="chat" class="chatbox"></div><div class="grid"><input id="q" placeholder="Ask a question about your data..." aria-label="Question"></div><button id="ask1">Ask</button> <button class="ghost" id="askclr">New conversation</button></div></section>
+
+<section class="view" id="rc"><div class="card"><h2>Root cause analysis</h2><div class="grid">
+<div><label for="rm">Metric</label><select id="rm"></select></div><div><label for="rd">Date column</label><select id="rd"></select></div><div><label for="rg">Segment column</label><select id="rg"></select></div>
+<div><label for="rmode">Compare</label><select id="rmode"><option value="last">Latest period vs previous period</option><option value="half">Second half vs first half (per-period average)</option></select></div></div>
+<button id="rcgo">Analyse the change</button></div><div id="rcout"></div></section>
+
+<section class="view" id="sc"><div class="card"><h2>Scenario and what-if simulator</h2>
+<div class="grid"><div><label for="sp">Price change: <b id="spo">0%</b></label><input type="range" id="sp" min="-30" max="30" value="0"></div>
+<div><label for="sv">Volume change: <b id="svo">0%</b></label><input type="range" id="sv" min="-50" max="50" value="0"></div>
+<div><label for="sc2">Cost change: <b id="sco">0%</b></label><input type="range" id="sc2" min="-30" max="30" value="0"></div></div>
+<button id="scadd">Save this scenario for comparison</button> <button class="ghost" id="scclr">Clear saved scenarios</button></div><div id="scout"></div></section>
+
+<section class="view" id="rec"><div class="card"><h2>Recommendations</h2><p class="tip">Every recommendation comes from a calculated finding. Expected outcomes are qualitative unless a number is shown.</p><div id="recout"></div></div></section>
+
+<section class="view" id="rep"><div class="card"><h2>Executive report</h2><div class="grid">
+<label class="ck"><input type="checkbox" id="rp-sum" checked> Executive summary</label><label class="ck"><input type="checkbox" id="rp-ov" checked> Dataset overview</label><label class="ck"><input type="checkbox" id="rp-dq" checked> Data quality</label><label class="ck"><input type="checkbox" id="rp-kpi" checked> KPI summary</label><label class="ck"><input type="checkbox" id="rp-ins" checked> Segment insights</label><label class="ck"><input type="checkbox" id="rp-rc" checked> Root-cause findings</label><label class="ck"><input type="checkbox" id="rp-fc" checked> Model results</label><label class="ck"><input type="checkbox" id="rp-rec" checked> Recommendations</label><label class="ck"><input type="checkbox" id="rp-meth" checked> Methodology and limitations</label></div>
+<button id="rptgo">Generate report</button> <button class="ghost" id="rptprint">Print or save as PDF</button> <button class="ghost" id="rptk">Export KPIs (CSV)</button> <button class="ghost" id="rptd">Export data (CSV)</button>
+<p class="tip">Project details come from the Data Workspace page. CSV exports protect against spreadsheet formula injection.</p></div><div id="rpt" class="card rptbox"></div></section>
 </main>
 </div>
 </div>
 <div id="loader" role="status"><div id="lt"></div><div class="bar"><i></i></div><div id="ls"></div></div>
-<script src="app.js"></script>
+<script>
+/* AI Business Analyst Studio - by Rohit Chausali. No libraries, works offline. */
+let sd=42;const rnd=()=>(sd=(sd*1664525+1013904223)%4294967296)/4294967296;
+const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
+const fmt=v=>Math.abs(v)>=1e5||(v!==0&&Math.abs(v)<.01)?v.toExponential(1):+v.toFixed(2);
+const f3=v=>isFinite(v)?+v.toFixed(3):'-';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- file parsing ---------- */
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');const first=t.split(/\r?\n/)[0]||'';
+const d=[',',';','\t','|'].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+const rows=[];let r=[],f='',q=false;
+for(let i=0;i<t.length;i++){const c=t[i];
+if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+else if(c=='"')q=true;else if(c==d){r.push(f);f=''}
+else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+if(f!==''||r.length){r.push(f);rows.push(r)}return rows.filter(r=>r.some(x=>x!==''))}
+
+async function unzip(buf){const u=new Uint8Array(buf),v=new DataView(buf),fs={};let e=u.length-22;
+while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('Not a valid .xlsx file');
+const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);
+for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true);
+const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl)),st=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);
+fs[name]={m,d:u.subarray(st,st+cs)};p+=46+nl+xl+cl}return fs}
+async function getF(fs,n){const f=fs[n];if(!f)return null;let d=f.d;
+if(f.m){d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+return new TextDecoder().decode(d)}
+const XML=s=>new DOMParser().parseFromString(s,'text/xml');
+async function readXlsx(buf){const fs=await unzip(buf),ss=[],sx=await getF(fs,'xl/sharedStrings.xml');
+if(sx)XML(sx).querySelectorAll('si').forEach(si=>ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join('')));
+const wb=XML(await getF(fs,'xl/workbook.xml')),rel=XML(await getF(fs,'xl/_rels/workbook.xml.rels')),tg={};
+rel.querySelectorAll('Relationship').forEach(r=>tg[r.getAttribute('Id')]=r.getAttribute('Target'));
+const sheets=[...wb.querySelectorAll('sheet')].map(s=>{const t=tg[s.getAttribute('r:id')];return{name:s.getAttribute('name'),path:t[0]=='/'?t.slice(1):'xl/'+t}});
+return{fs,ss,sheets}}
+async function sheetRows(W,i){const xml=await getF(W.fs,W.sheets[i].path),rows=[];
+XML(xml).querySelectorAll('row').forEach(rw=>{const a=[];rw.querySelectorAll('c').forEach(c=>{const t=c.getAttribute('t'),v=c.querySelector('v');let val=v?v.textContent:'';
+if(t=='s')val=W.ss[+val];else if(t=='inlineStr')val=c.textContent;
+let k=0;for(const ch of c.getAttribute('r').replace(/\d/g,''))k=k*26+ch.charCodeAt(0)-64;a[k-1]=val});
+rows.push(Array.from(a,x=>x===undefined?'':x))});return rows.filter(r=>r.some(x=>x!==''))}
+
+/* ---------- metrics ---------- */
+function regM(y,p,k){const m=avg(y),ss=y.reduce((s,v,i)=>s+(v-p[i])**2,0),st=y.reduce((s,v)=>s+(v-m)**2,0),n=y.length,r2=1-ss/(st||1);
+return{R2:r2,AdjR2:1-(1-r2)*(n-1)/Math.max(1,n-k-1),RMSE:Math.sqrt(ss/n),MAE:avg(y.map((v,i)=>Math.abs(v-p[i]))),MAPE:avg(y.map((v,i)=>v?Math.abs((v-p[i])/v):null).filter(v=>v!==null))*100}}
+function clsM(y,p,K){const cm=Array.from({length:K},()=>Array(K).fill(0));y.forEach((v,i)=>cm[v][p[i]]++);let P=0,Rc=0,F=0;
+for(let k=0;k<K;k++){const tp=cm[k][k],fp=cm.reduce((s,r)=>s+r[k],0)-tp,fn=cm[k].reduce((a,b)=>a+b)-tp,pr=tp/(tp+fp||1),rc=tp/(tp+fn||1);P+=pr;Rc+=rc;F+=2*pr*rc/(pr+rc||1)}
+return{Accuracy:y.filter((v,i)=>v==p[i]).length/y.length,Precision:P/K,Recall:Rc/K,F1:F/K,cm}}
+function tsM(y,p){const e=y.map((v,i)=>v-p[i]);return{MAE:avg(e.map(Math.abs)),RMSE:Math.sqrt(avg(e.map(v=>v*v))),MAPE:avg(y.map((v,i)=>v?Math.abs(e[i]/v):null).filter(v=>v!==null))*100,sMAPE:avg(y.map((v,i)=>{const d=Math.abs(v)+Math.abs(p[i]);return d?200*Math.abs(e[i])/d:0}))}}
+
+/* ---------- regression / classification models (X rows are standardised) ---------- */
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;
+[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];const d=A[i][i]||1e-9;
+for(let r=i+1;r<n;r++){const k=A[r][i]/d;for(let c=i;c<n;c++)A[r][c]-=k*A[i][c];b[r]-=k*b[i]}}
+const x=Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/(A[i][i]||1e-9)}return x}
+function ridge(X,y,l){const p=X[0].length+1,A=Array.from({length:p},()=>Array(p).fill(0)),b=Array(p).fill(0);
+X.forEach((r,k)=>{const z=[1,...r];for(let i=0;i<p;i++){b[i]+=z[i]*y[k];for(let j=0;j<p;j++)A[i][j]+=z[i]*z[j]}});
+for(let i=1;i<p;i++)A[i][i]+=l;const w=solve(A,b);
+return{pred:r=>w[0]+r.reduce((s,v,i)=>s+v*w[i+1],0),imp:w.slice(1).map(Math.abs)}}
+function lasso(X,y){const n=X.length,p=X[0].length,ym=avg(y),w=Array(p).fill(0),res=y.map(v=>v-ym),lam=.1;
+for(let it=0;it<60;it++)for(let j=0;j<p;j++){let rho=0,z=0;for(let i=0;i<n;i++){rho+=X[i][j]*(res[i]+w[j]*X[i][j]);z+=X[i][j]**2}rho/=n;z/=n;
+const nw=Math.abs(rho)<=lam?0:(rho-Math.sign(rho)*lam)/(z||1);for(let i=0;i<n;i++)res[i]+=(w[j]-nw)*X[i][j];w[j]=nw}
+return{pred:r=>ym+r.reduce((s,v,i)=>s+v*w[i],0),imp:w.map(Math.abs)}}
+function knn(X,y,o){const k=5;return{pred:r=>{const d=X.map((x,i)=>[x.reduce((s,v,j)=>s+(v-r[j])**2,0),i]).sort((a,b)=>a[0]-b[0]).slice(0,k);
+if(!o.cls)return avg(d.map(e=>y[e[1]]));const c={};d.forEach(e=>c[y[e[1]]]=(c[y[e[1]]]||0)+1);return +Object.keys(c).sort((a,b)=>c[b]-c[a])[0]}}}
+function tree(X,y,o){const md=o.d||6,cls=o.cls,mf=o.mf,K=o.K,p=X[0].length,im=Array(p).fill(0);
+const cnt=ix=>{const c=Array(K).fill(0);ix.forEach(i=>c[y[i]]++);return c};
+const leaf=ix=>cls?(c=>c.indexOf(Math.max(...c)))(cnt(ix)):avg(ix.map(i=>y[i]));
+const imp=ix=>{if(cls)return 1-cnt(ix).reduce((s,v)=>s+(v/ix.length)**2,0);const m=avg(ix.map(i=>y[i]));return avg(ix.map(i=>(y[i]-m)**2))};
+function build(ix,d){if(d>=md||ix.length<5||imp(ix)<1e-12)return{v:leaf(ix)};let best=null,fs=[...Array(p).keys()];
+if(mf)fs=shuffle(fs).slice(0,mf);
+for(const j of fs){const vs=[...new Set(ix.map(i=>X[i][j]))].sort((a,b)=>a-b),st=Math.max(1,Math.floor(vs.length/12));
+for(let s=st;s<vs.length;s+=st){const t=(vs[s-1]+vs[s])/2,L=[],Rr=[];ix.forEach(i=>(X[i][j]<=t?L:Rr).push(i));if(!L.length||!Rr.length)continue;
+const sc=(L.length*imp(L)+Rr.length*imp(Rr))/ix.length;if(!best||sc<best.sc)best={sc,j,t,L,Rr}}}
+if(!best)return{v:leaf(ix)};im[best.j]+=ix.length*(imp(ix)-best.sc);return{j:best.j,t:best.t,l:build(best.L,d+1),r:build(best.Rr,d+1)}}
+const root=build(X.map((_,i)=>i),0);
+return{pred:r=>{let n=root;while(n.v===undefined)n=r[n.j]<=n.t?n.l:n.r;return n.v},imp:im}}
+function forest(X,y,o){const Ts=[],n=X.length,p=X[0].length,mf=o.cls?Math.max(1,Math.sqrt(p)|0):Math.max(1,p/3|0);
+for(let t=0;t<25;t++){const ix=Array.from({length:n},()=>rnd()*n|0);Ts.push(tree(ix.map(i=>X[i]),ix.map(i=>y[i]),{...o,mf}))}
+return{pred:r=>{const v=Ts.map(t=>t.pred(r));if(!o.cls)return avg(v);const c={};v.forEach(a=>c[a]=(c[a]||0)+1);return +Object.keys(c).sort((a,b)=>c[b]-c[a])[0]},
+imp:Ts[0].imp.map((_,j)=>avg(Ts.map(t=>t.imp[j])))}}
+function gboost(X,y){const m=avg(y),Ts=[];let res=y.map(v=>v-m);
+for(let t=0;t<40;t++){const tr=tree(X,res,{d:3});Ts.push(tr);res=res.map((v,i)=>v-.15*tr.pred(X[i]))}
+return{pred:r=>m+.15*Ts.reduce((s,t)=>s+t.pred(r),0),imp:Ts[0].imp.map((_,j)=>Ts.reduce((s,t)=>s+t.imp[j],0))}}
+const sm=z=>{const m=Math.max(...z),e=z.map(v=>Math.exp(v-m)),s=e.reduce((a,b)=>a+b);return e.map(v=>v/s)};
+function logit(X,y,o){const K=o.K,p=X[0].length,n=X.length,W=Array.from({length:K},()=>Array(p+1).fill(0)),sc=(w,x)=>w[0]+x.reduce((a,v,j)=>a+v*w[j+1],0);
+for(let it=0;it<150;it++){const G=W.map(w=>w.map(()=>0));
+X.forEach((x,i)=>{const s=sm(W.map(w=>sc(w,x)));for(let k=0;k<K;k++){const e=s[k]-(y[i]==k?1:0);G[k][0]+=e;x.forEach((v,j)=>G[k][j+1]+=e*v)}});
+W.forEach((w,k)=>w.forEach((_,j)=>w[j]-=.5*G[k][j]/n+(j?.001*w[j]:0)))}
+return{pred:r=>{const s=W.map(w=>sc(w,r));return s.indexOf(Math.max(...s))},imp:Array.from({length:p},(_,j)=>avg(W.map(w=>Math.abs(w[j+1]))))}}
+function nbayes(X,y,o){const p=X[0].length,st=[];
+for(let k=0;k<o.K;k++){const R=X.filter((_,i)=>y[i]==k),mu=Array.from({length:p},(_,j)=>avg(R.map(r=>r[j])));
+st.push({pr:Math.log((R.length+1)/(X.length+o.K)),mu,v:mu.map((m,j)=>avg(R.map(r=>(r[j]-m)**2))+1e-3)})}
+return{pred:r=>{let b=0,bs=-1e18;st.forEach((s,k)=>{const l=s.pr+r.reduce((a,v,j)=>a-.5*Math.log(s.v[j])-(v-s.mu[j])**2/(2*s.v[j]),0);if(l>bs){bs=l;b=k}});return b}}}
+const REG={'Linear Regression':X=>X,'Ridge':0,'Lasso':0,'KNN':0,'Decision Tree':0,'Random Forest':0,'Gradient Boosting':0};
+REG['Linear Regression']=(X,y)=>ridge(X,y,1e-6);REG['Ridge']=(X,y)=>ridge(X,y,10);REG['Lasso']=lasso;
+REG['KNN']=(X,y)=>knn(X,y,{});REG['Decision Tree']=(X,y)=>tree(X,y,{});REG['Random Forest']=(X,y)=>forest(X,y,{});REG['Gradient Boosting']=gboost;
+const CLS={'Logistic Regression':logit,'Naive Bayes':nbayes,'KNN':(X,y)=>knn(X,y,{cls:1}),'Decision Tree':(X,y,o)=>tree(X,y,{...o,cls:1}),'Random Forest':(X,y,o)=>forest(X,y,{...o,cls:1})};
+
+/* ---------- time series models ---------- */
+function ses(a,h){let b=[1e99,0];for(let al=.1;al<1;al+=.1){let l=a[0],s=0;for(let i=1;i<a.length;i++){s+=(a[i]-l)**2;l=al*a[i]+(1-al)*l}if(s<b[0])b=[s,l]}return Array(h).fill(b[1])}
+function holt(a,h){let b=[1e99];for(let al=.1;al<1;al+=.2)for(let be=.1;be<1;be+=.2){let l=a[0],t=a[1]-a[0],s=0;
+for(let i=1;i<a.length;i++){const f=l+t;s+=(a[i]-f)**2;const nl=al*a[i]+(1-al)*f;t=be*(nl-l)+(1-be)*t;l=nl}if(s<b[0])b=[s,l,t]}
+return Array.from({length:h},(_,i)=>b[1]+b[2]*(i+1))}
+function hwint(a,h,m){if(m<2||a.length<2*m)throw Error('needs at least 2 full seasons');let best=[1e99];
+for(let al=.1;al<1;al+=.2)for(let be=.1;be<1;be+=.4)for(let ga=.1;ga<1;ga+=.4){let l=avg(a.slice(0,m)),t=(avg(a.slice(m,2*m))-l)/m;const s=a.slice(0,m).map(v=>v-l);let e=0;
+for(let i=m;i<a.length;i++){const f=l+t+s[i%m];e+=(a[i]-f)**2;const nl=al*(a[i]-s[i%m])+(1-al)*(l+t);t=be*(nl-l)+(1-be)*t;s[i%m]=ga*(a[i]-nl)+(1-ga)*s[i%m];l=nl}
+if(e<best[0])best=[e,l,t,[...s]]}
+const[,l,t,s]=best;return Array.from({length:h},(_,i)=>l+t*(i+1)+s[(a.length+i)%m])}
+function ar(a,h){const p=3,X=[],y=[];for(let i=p;i<a.length;i++){X.push(a.slice(i-p,i));y.push(a[i])}
+const r=ridge(X,y,1e-3),b=[...a];for(let i=0;i<h;i++)b.push(r.pred(b.slice(-p)));return b.slice(a.length)}
+const TS={'Naive':(a,h)=>Array(h).fill(a[a.length-1]),
+'Seasonal Naive':(a,h,m)=>Array.from({length:h},(_,i)=>a[a.length-m+i%m]),
+'Moving Average':(a,h,m)=>Array(h).fill(avg(a.slice(-Math.min(a.length,Math.max(3,m>1?m:3))))),
+'Linear Trend':(a,h)=>{const r=ridge(a.map((_,i)=>[i]),a,0);return Array.from({length:h},(_,i)=>r.pred([a.length+i]))},
+'Exp Smoothing':ses,'Holt (trend)':holt,'Holt-Winters':hwint,'AR(3)':ar};
+
+/* ---------- charts (canvas, no libraries) ---------- */
+function cc(){const s=getComputedStyle(document.documentElement),g=k=>s.getPropertyValue(k).trim();return{tx:g('--tx'),mu:g('--mu'),bd:g('--bd'),p:g('--p')}}
+function setup(cv){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.scale(d,d);return[g,w,h]}
+function plot(cv,S,o={}){const[g,w,h]=setup(cv),c=cc(),m={l:55,r:15,t:26,b:30};
+const xs=S.flatMap(s=>s.x),ys=S.flatMap(s=>[...s.y,...(s.lo||[]),...(s.hi||[])]).filter(isFinite);
+let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(x0==x1)x1++;if(y0==y1)y1++;
+const X=v=>m.l+(v-x0)/(x1-x0)*(w-m.l-m.r),Y=v=>h-m.b-(v-y0)/(y1-y0)*(h-m.t-m.b);
+g.font='11px sans-serif';g.lineWidth=1;
+for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v),xv=x0+(x1-x0)*i/4;g.strokeStyle=c.bd;g.beginPath();g.moveTo(m.l,y);g.lineTo(w-m.r,y);g.stroke();
+g.fillStyle=c.mu;g.fillText(fmt(v),4,y+4);g.fillText(o.xl?o.xl(xv):fmt(xv),Math.min(X(xv)-14,w-60),h-10)}
+g.fillStyle=c.tx;g.font='bold 12px sans-serif';g.fillText(o.title||'',m.l,14);g.font='11px sans-serif';
+S.forEach(s=>{g.strokeStyle=g.fillStyle=s.c;
+if(s.lo){g.globalAlpha=.2;g.beginPath();s.x.forEach((v,i)=>g[i?'lineTo':'moveTo'](X(v),Y(s.hi[i])));for(let i=s.x.length-1;i>=0;i--)g.lineTo(X(s.x[i]),Y(s.lo[i]));g.fill();g.globalAlpha=1}
+if(s.dot){g.globalAlpha=.6;s.x.forEach((v,i)=>{g.beginPath();g.arc(X(v),Y(s.y[i]),2.5,0,7);g.fill()});g.globalAlpha=1}
+else{g.setLineDash(s.dash?[5,4]:[]);g.lineWidth=2;g.beginPath();s.x.forEach((v,i)=>g[i?'lineTo':'moveTo'](X(v),Y(s.y[i])));g.stroke();g.setLineDash([])}});
+let lx=w-m.r;g.textAlign='right';S.filter(s=>s.n).reverse().forEach(s=>{const t='\u25CF '+s.n;g.fillStyle=s.c;g.fillText(t,lx,14);lx-=g.measureText(t).width+12})}
+function bars(cv,L,V,title){const[g,w,h]=setup(cv),c=cc(),mx=Math.max(...V,1e-9),bh=Math.min(24,(h-30)/L.length);
+g.font='bold 12px sans-serif';g.fillStyle=c.tx;g.fillText(title,0,14);g.font='11px sans-serif';
+L.forEach((l,i)=>{const y=26+i*bh,bw=(w-170)*V[i]/mx;g.fillStyle=c.mu;g.textAlign='right';g.fillText(l.slice(0,22),130,y+bh*.65);g.fillStyle=c.p;g.fillRect(138,y+2,Math.max(1,bw),bh-5);g.textAlign='left';g.fillStyle=c.tx;g.fillText(fmt(V[i]),142+bw,y+bh*.65)})}
+
+/* ---------- app (browser only) ---------- */
+if(typeof document!=='undefined'){
+const $=s=>document.querySelector(s),tick=()=>new Promise(r=>setTimeout(r,30)),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let C={},N={},T={},H=[],n=0,WB=null,RES=null,li,FN='',STAT=null,NC0=0,N0={},LAST=null,CFG={},ORIG=null;
+const BLUE='#3B82F6',TEAL='#14B8A6';
+
+/* loader: types J A I   S H R E E   R A M letter by letter */
+function loader(on,msg){const L=$('#loader'),full='J A I   S H R E E   R A M';L.classList.toggle('show',on);$('#ls').textContent=msg||'';clearInterval(li);
+if(!on)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#lt').textContent=full;return}
+let i=0;$('#lt').textContent='';li=setInterval(()=>{i=(i+1)%(full.length+10);$('#lt').textContent=full.slice(0,i||1)},130)}
+const status=m=>{$('#ls').textContent=m};
+const TITLES={dash:['Dashboard','Overview of the current dataset'],s1:['Data Workspace','Upload, inspect and manage your dataset (CSV, Excel or JSON)'],s2:['Data Quality & Profiling','Column types, quality checks, cleaning and data health'],s3:['Correlations','How numeric columns move together'],s4:['Run Analysis','Pick a task, target and features'],s5:['Results','Model comparison, metrics and charts'],bi:['Business Intelligence','KPIs with formulas, trends and segment performance'],ask:['AI Business Analyst','Ask questions in plain language. Answers come from real calculations'],rc:['Root Cause Analysis','What contributed to a change, and what is only a hypothesis'],sc:['Scenario & What-If','Simulate changes to price, volume and cost'],rec:['Recommendations','Findings, evidence, priority and suggested actions'],rep:['Reports & Exports','Executive report, KPI and data exports']};
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go==id));$('#vt').textContent=TITLES[id][0];$('#vs').textContent=TITLES[id][1];scrollTo(0,0);if(id=='s5'&&RES&&RES.redraw)RES.redraw();const fx={bi:renderBI,ask:renderAsk,sc:renderSC,rec:renderRec}[id];if(fx&&H.length)fx()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#toprun').onclick=()=>H.length?$('#run').click():go('s1');
+function dash(){const s=STAT,has=H.length&&s,cnt=k=>H.slice(0,NC0).filter(h=>T[h]==k).length,ok=(c,t)=>`<div class="chk ${c}">[${{pass:'PASS',info:'INFO',warn:'WARNING'}[c]}] ${t}</div>`;
+const st=!has?['NO DATA','y']:s.score>=80?['GOOD','g']:s.score>=60?['FAIR','y']:['POOR','r'];
+$('#kpis').innerHTML=[['ROWS',has?n:0,''],['COLUMNS',NC0,''],['NUMERIC COLUMNS',cnt('num'),''],['MISSING CELLS',has?s.mc:0,''],['DUPLICATE ROWS',has?s.dup:0,''],['HEALTH SCORE',has?s.score:0,'/100']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join('')+`<div class="kpi"><span>OVERALL STATUS</span><b>${st[0]}</b><span class="badge ${st[1]}" style="display:inline-block;margin-top:4px;color:#fff">${st[0]}</span></div>`+(LAST?[['BEST MODEL',LAST.model],['TEST '+LAST.sl,LAST.sv],[LAST.tl,LAST.tv],['ACCEPTANCE',LAST.status]].map(k=>`<div class="kpi"><span>${k[0]}</span><b style="font-size:1.1rem">${esc(k[1])}</b></div>`).join(''):'');
+$('#sum').innerHTML=has?`<p>File: <b>${esc(FN)}</b></p><p><b>${n}</b> rows, <b>${NC0}</b> columns</p><p>Numbers: <b>${cnt('num')}</b> &middot; Categories: <b>${cnt('cat')}</b> &middot; Dates: <b>${cnt('date')}</b></p>`:'<p class="tip">No file loaded yet.</p>';
+$('#chk').innerHTML=!has?ok('warn','No data loaded yet. Add a CSV or Excel file on the Upload Data page.'):
+(s.mc==0?ok('pass','No missing values.'):ok(s.mc/(n*H.length)>.05?'warn':'info',s.mc+' missing cells will be filled automatically when models run.'))+
+(s.dup==0?ok('pass','No duplicate rows.'):ok('warn',s.dup+' duplicate rows found.'))+
+(n<30?ok('warn','Fewer than 30 rows. Model results will be unreliable.'):ok('pass',n+' rows is enough for modelling.'))+
+(cnt('num')==0?ok('warn','No numeric columns, so regression and forecasting are not possible.'):'')+
+(cnt('date')?ok('info','Date column found. Time series forecasting is available.'):ok('info','No date column. Time series forecasting is not available.'))+(s.q?qHtml(s.q,ok):'');dashX()}
+const show=(id,v=true)=>$(id).classList.toggle('hide',!v);
+
+/* theme */
+function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}RES&&RES.redraw&&RES.redraw();const av=document.querySelector('.view.on');if(av&&H.length&&(av.id=='bi'||av.id=='sc'))go(av.id)}
+let t0;try{t0=localStorage.getItem('theme')}catch(e){}
+theme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+dash();go('dash');
+$('#th').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+
+/* upload */
+$('#drop').onclick=()=>$('#file').click();
+$('#drop').onkeydown=e=>{if(e.key=='Enter')$('#file').click()};
+$('#file').onchange=e=>e.target.files[0]&&openFile(e.target.files[0]);
+$('#drop').ondragover=e=>{e.preventDefault();$('#drop').classList.add('over')};
+$('#drop').ondragleave=()=>$('#drop').classList.remove('over');
+$('#drop').ondrop=e=>{e.preventDefault();$('#drop').classList.remove('over');e.dataTransfer.files[0]&&openFile(e.dataTransfer.files[0])};
+async function openFile(f){loader(true,'Reading file...');await tick();$('#err').textContent='';
+try{if(f.size>5e7)throw Error('File is larger than 50 MB.');FN=f.name;
+if(/\.xlsx$/i.test(f.name)){WB=await readXlsx(await f.arrayBuffer());$('#sheet').innerHTML=WB.sheets.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('');show('#shw',WB.sheets.length>1);setData(await sheetRows(WB,0))}
+else if(/\.json$/i.test(f.name)){const o=JSON.parse(await f.text());show('#shw',false);if(o&&o.baStudio)loadProject(o);else{const a=Array.isArray(o)?o:(o&&Object.values(o).find(Array.isArray));if(!a||!a.length||typeof a[0]!='object')throw Error('JSON must be a list of records, for example [{"a":1},{"a":2}].');const hs=[...new Set(a.flatMap(r=>Object.keys(r)))];setData([hs,...a.map(r=>hs.map(h=>r[h]??''))])}}
+else if(/\.xls$/i.test(f.name))throw Error('Old .xls files are not supported offline. In Excel choose Save As and pick .xlsx or .csv.');
+else{let t=await f.text();if(t.includes('\uFFFD'))t=new TextDecoder('windows-1252').decode(await f.arrayBuffer());show('#shw',false);setData(parseCSV(t))}}
+catch(e){$('#err').textContent='Could not read the file: '+e.message}loader(false)}
+$('#sheet').onchange=async e=>{loader(true,'Reading sheet...');await tick();try{setData(await sheetRows(WB,+e.target.value))}catch(x){$('#err').textContent=x.message}loader(false)};
+$('#sample').onclick=()=>{FN='Sample sales data';sd=7;const reg=['North','South','East','West'],eff=[0,20,-15,40],R=[['Month','Region','AdSpend','Price','Sales']];
+for(let i=0;i<36;i++)reg.forEach((rg,j)=>{const ad=50+rnd()*50,pr=20+rnd()*10;R.push([`${2022+(i/12|0)}-${String(i%12+1).padStart(2,'0')}-01`,rg,ad.toFixed(1),pr.toFixed(1),(200+i*3+ad*2-pr*4+eff[j]+30*Math.sin(i/12*2*Math.PI)+rnd()*20).toFixed(1)])});
+const sc=R.slice(1).map(r=>+r[2]-2*+r[3]+rnd()*60),md=[...sc].sort((x,y)=>x-y)[sc.length>>1];R[0].push('HighSales');R.slice(1).forEach((r,i)=>r.push(sc[i]>md?'Yes':'No'));show('#shw',false);$('#err').textContent='';setData(R)};
+
+function setData(rows){if(rows.length<2)throw Error('The file has no data rows.');
+const hs=rows[0].map((h,i)=>String(h??'').trim()||'col'+(i+1));H=hs.map((h,i)=>hs.indexOf(h)<i?h+'_'+(i+1):h);n=rows.length-1;C={};N={};T={};
+H.forEach((h,j)=>C[h]=rows.slice(1).map(r=>String(r[j]??'').trim()));
+H.forEach(h=>{let ne=C[h].filter(x=>x!=='');const num=x=>+String(x).replace(/,/g,'');
+const isN=ne.length&&ne.filter(x=>isFinite(num(x))).length>=.9*ne.length;
+if(isN&&/date|time|month|day|period/i.test(h)&&ne.every(x=>num(x)>20000&&num(x)<70000)){C[h]=C[h].map(x=>x===''?x:new Date(Math.round((num(x)-25569)*864e5)).toISOString().slice(0,10));T[h]='date';return}
+if(isN){T[h]='num';N[h]=C[h].map(x=>x===''?NaN:num(x));return}
+ne=C[h].filter(x=>x!=='');T[h]=ne.length&&/\d/.test(ne[0])&&ne.filter(x=>isFinite(Date.parse(x))).length>=.9*ne.length?'date':'cat'});
+NC0=H.length;H.filter(h=>T[h]=='date').forEach(h=>{const u=x=>/^\d{4}-\d\d-\d\d/.test(x);[['year',x=>u(x)?+x.slice(0,4):new Date(x).getFullYear()],['month',x=>u(x)?+x.slice(5,7):new Date(x).getMonth()+1]].forEach(([k,f])=>{const nm=h+'_'+k;C[nm]=C[h].map(x=>isFinite(Date.parse(x))?String(f(x)):'');N[nm]=C[nm].map(x=>x===''?NaN:+x);T[nm]='num';H.push(nm)})});
+N0=N;LAST=null;ORIG={C:cloneObj(C),N:cloneObj(N),n};LOGS=[];PG=0;CHAT=[];SC=[];profile();corr();fillSel();fillBI();renderPreview(0);renderLog();dash();go('dash')}
+const table=(hd,rows)=>`<div class="tw"><table><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function profile(){let ms=0,mc=0;const rows=H.map(h=>{const v=C[h],mi=v.filter(x=>x==='').length;ms+=mi/n;mc+=mi;const u=new Set(v).size;let s='';
+if(T[h]=='num'){const a=N[h].filter(isFinite).sort((x,y)=>x-y),q=p=>a[Math.floor(p*(a.length-1))],iq=q(.75)-q(.25),mu=avg(a),sv=Math.sqrt(avg(a.map(v=>(v-mu)**2))),ol=a.filter(v=>v<q(.25)-1.5*iq||v>q(.75)+1.5*iq).length;s=`mean ${fmt(mu)}, Q1 ${fmt(q(.25))}, median ${fmt(q(.5))}, Q3 ${fmt(q(.75))}, sd ${fmt(sv)}, min ${fmt(a[0])}, max ${fmt(a[a.length-1])}, outliers ${ol}`}return[h,T[h]=='num'?'number':T[h]=='date'?'date':'category/text',(100*mi/n).toFixed(1)+'%',u,s]});
+const dup=n-new Set(Array.from({length:n},(_,i)=>H.map(h=>C[h][i]).join('\u0001'))).size,qi=qualityIssues(),score=Math.max(0,Math.round(100-150*ms/H.length-100*dup/n-5*(qi.empty.length+qi.constant.length)-3*(qi.incons.length+qi.badDates.length)-2*qi.neg.length));STAT={mc,dup,score,q:qi};
+$('#prof').innerHTML=`<p><b>${n}</b> rows, <b>${NC0}</b> columns, <b>${dup}</b> duplicate rows. Data health score: <span class="badge ${score>=80?'g':score>=60?'y':'r'}">${score}/100</span></p><p class="tip">How the score is calculated: 100 minus 150 x average missing share, minus 100 x duplicate share, minus 5 per empty or constant column, minus 3 per column with inconsistent categories or invalid dates, minus 2 per column with suspicious negative values.</p>${qHtml(qi,(c,t)=>`<div class="chk ${c}">${t}</div>`)}`+table(['Column','Type','Missing','Unique','Summary'],rows)+`<p class="tip">First rows</p>`+table(H,Array.from({length:Math.min(5,n)},(_,i)=>H.map(h=>C[h][i])))}
+function corr(){const cols=H.filter(h=>T[h]=='num').slice(0,10);if(cols.length<2){$('#eda').innerHTML='<p class="tip">Need at least two numeric columns.</p>';return}
+const r=(a,b)=>{const p=N[a].map((v,i)=>[v,N[b][i]]).filter(q=>isFinite(q[0])&&isFinite(q[1])),ma=avg(p.map(q=>q[0])),mb=avg(p.map(q=>q[1]));let s=0,x=0,y=0;p.forEach(q=>{s+=(q[0]-ma)*(q[1]-mb);x+=(q[0]-ma)**2;y+=(q[1]-mb)**2});return s/Math.sqrt(x*y||1)};
+$('#eda').innerHTML=`<table><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${cols.map(a=>`<tr><th>${esc(a)}</th>${cols.map(b=>{const v=$('#cmth').value=='s'?spear(N0[a],N0[b]):r(a,b);return`<td style="background:rgba(249,115,22,${Math.abs(v).toFixed(2)});color:${Math.abs(v)>.55?'#fff':'inherit'}">${v.toFixed(2)}</td>`}).join('')}</tr>`).join('')}</table>`}
+
+/* selection */
+function fillSel(){const o=hs=>hs.map(h=>`<option>${esc(h)}</option>`).join('');$('#target').innerHTML=o(H);$('#date').innerHTML=o(H.filter(h=>T[h]=='date'));
+const nums=H.filter(h=>T[h]=='num');if(nums.length)$('#target').value=nums[nums.length-1];sync()}
+function sync(){const k=$('#task').value,t=$('#target').value;show('#dw',k=='ts');show('#pw',k=='ts');show('#hw',k=='ts');show('#fw',k!='ts');
+$('#feat').innerHTML=H.filter(h=>h!==t&&T[h]!='date'&&!(T[h]=='cat'&&new Set(C[h]).size>20&&new Set(C[h]).size>n/2)).map(h=>`<option selected>${esc(h)}</option>`).join('');
+const u=new Set(C[t]).size,hasD=H.some(h=>T[h]=='date');
+$('#rec').textContent=T[t]=='num'&&u>10?'Suggestion: "'+t+'" is a number, so use Regression'+(hasD?' or Time series (you have a date column).':'.'):'Suggestion: "'+t+'" has '+u+' distinct values, so use Classification.'}
+$('#task').onchange=sync;$('#target').onchange=sync;
+
+/* design matrix: impute + one-hot + standardise using TRAIN rows only */
+function design(F,tr){const specs=F.map(h=>{if(T[h]=='num'){const v=tr.map(i=>N[h][i]).filter(isFinite).sort((a,b)=>a-b);return{h,m:(CFG.miss=='mean'?avg(v):CFG.miss=='mode'?mode(v):v[v.length>>1])||0}}
+const c={};tr.forEach(i=>{const s=C[h][i];c[s]=(c[s]||0)+1});return{h,L:Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,8)}});
+const names=specs.flatMap(s=>s.L?s.L.map(l=>s.h+'='+l):[s.h]),
+row=(i,ov)=>specs.flatMap(s=>s.L?s.L.map(l=>C[s.h][i]===l?1:0):[isFinite(N[s.h][i])?N[s.h][i]*(ov&&ov.h==s.h?ov.k:1):s.m]),X=tr.map(i=>row(i)),
+mu=names.map((_,j)=>avg(X.map(r=>r[j]))),sg=names.map((_,j)=>Math.sqrt(avg(X.map(r=>(r[j]-mu[j])**2)))||1);
+return{names,f:(i,ov)=>row(i,ov).map((v,j)=>(v-mu[j])/sg[j])}}
+
+const mode=a=>{const c={};let b=a[0],bc=0;a.forEach(x=>{c[x]=(c[x]||0)+1;if(c[x]>bc){bc=c[x];b=x}});return b};
+const BV=()=>+$('#bv').value||1,CUR=()=>$('#cur').value||'';
+const stat=c=>c.some(x=>x[0]=='fail')?'REVIEW':c.some(x=>x[0]=='warn')?'CAUTION':'PASS';
+const chk=c=>'<div style="margin-top:10px">'+c.map(x=>`<div class="chk ${x[0]}">[${{pass:'PASS',warn:'WARNING',fail:'FAIL'}[x[0]]}] ${esc(x[1])}</div>`).join('')+'</div>';
+function grp(names,imp){const m={};names.forEach((nm,j)=>{const k=nm.split('=')[0];m[k]=(m[k]||0)+Math.abs(imp[j])});const t=Object.values(m).reduce((a,b)=>a+b,0)||1;return Object.entries(m).map(([k,v])=>[k,100*v/t]).sort((a,b)=>b[1]-a[1])}
+/* cleaning chosen by the user: runs on a copy of the numbers, original data stays untouched */
+function applyClean(used){CFG={miss:$('#cm').value,out:$('#co').value,dd:$('#cd').value=='1'};N={};Object.keys(N0).forEach(h=>N[h]=N0[h].slice());
+const bnd={};used.filter(h=>N[h]).forEach(h=>{const v=N[h].filter(isFinite).sort((a,b)=>a-b),q=p=>v[Math.floor(p*(v.length-1))],i=q(.75)-q(.25);bnd[h]=[q(.25)-1.5*i,q(.75)+1.5*i]});
+let cap=0,dup=0,out=0,mis=0;const ok=new Array(n).fill(true);
+if(CFG.out=='cap')for(const h in bnd)N[h]=N[h].map(x=>{if(!isFinite(x))return x;const c=Math.min(Math.max(x,bnd[h][0]),bnd[h][1]);if(c!=x)cap++;return c});
+if(CFG.dd){const st=new Set();for(let i=0;i<n;i++){const k=H.map(h=>C[h][i]).join('\u0001');if(st.has(k)){ok[i]=false;dup++}else st.add(k)}}
+if(CFG.out=='remove')for(const h in bnd)N[h].forEach((x,i)=>{if(ok[i]&&isFinite(x)&&(x<bnd[h][0]||x>bnd[h][1])){ok[i]=false;out++}});
+if(CFG.miss=='drop')for(let i=0;i<n;i++)if(ok[i]&&used.some(h=>T[h]=='num'?!isFinite(N[h][i]):C[h][i]==='')){ok[i]=false;mis++}
+const p=['missing values: '+(CFG.miss=='drop'?mis+' rows dropped':'filled with '+CFG.miss)];if(CFG.dd)p.push(dup+' duplicate rows removed');if(CFG.out=='cap')p.push(cap+' outlier values capped');if(CFG.out=='remove')p.push(out+' outlier rows removed');
+return{ok,note:'<p class="tip">Cleaning applied: '+p.join('; ')+'.</p>'}}
+$('#run').onclick=async()=>{if(!H.length){go('s1');return}const task=$('#task').value,t=$('#target').value;$('#err2').textContent='';loader(true,'Preparing data...');await tick();
+try{task=='ts'?await runTS(t):await runML(task,t,[...$('#feat').selectedOptions].map(o=>o.value))}catch(e){$('#err2').textContent='Could not run: '+e.message;go('s4')}loader(false)};
+const bd=(v,k)=>`<span class="badge ${v>=.8?'g':v>=.5?'y':'r'}">${f3(v)}</span>`;
+const bdMape=v=>`<span class="badge ${v<10?'g':v<20?'y':'r'}">${f3(v)}</span>`;
+function finish(msg,hd,rows,csv,drawFn){RES={drawFn,redraw:()=>RES.cur!=null&&$('#s5').classList.contains('on')&&RES.drawFn(RES.cur)};
+$('#res').innerHTML=`<div>${msg}</div><div class="tw"><table><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr data-i="${i}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p class="tip">Click a model row to see its charts.</p><button class="ghost" id="dl">Download results CSV</button> <button class="ghost" id="pdf">Download PDF report</button><div id="viz"></div>`;
+$('#pdf').onclick=()=>print();$('#dl').onclick=()=>dlCSV(csv,'results.csv');
+$('#res').onclick=e=>{const r=e.target.closest('tr[data-i]');if(r)pick(+r.dataset.i)};go('s5');pick(0)}
+function pick(i){RES.cur=i;RES.drawFn(i)}
+
+async function runML(task,t,F){if(!F.length)throw Error('Select at least one feature column.');
+const cl=applyClean([t,...F]);let idx=shuffle([...Array(n).keys()].filter(i=>cl.ok[i]&&(task=='reg'?isFinite(N[t]?.[i]):C[t][i]!==''))).slice(0,4000);
+if(task=='reg'&&T[t]!='num')throw Error('Regression needs a numeric target.');if(idx.length<30)throw Error('Need at least 30 rows with a value in the target column.');
+let L=[],K=0,Y;if(task=='reg')Y=i=>N[t][i];else{L=[...new Set(idx.map(i=>C[t][i]))].sort();K=L.length;if(K<2||K>15)throw Error('Classification needs 2 to 15 distinct target values (found '+K+').');Y=i=>L.indexOf(C[t][i])}
+const cut=Math.floor(idx.length*.8),tr=idx.slice(0,cut),te=idx.slice(cut),dz=design(F,tr),Xtr=tr.map(dz.f),Xte=te.map(dz.f),ytr=tr.map(Y),yte=te.map(Y),sub=Xtr.slice(0,600),ysub=ytr.slice(0,600),
+M=task=='reg'?REG:CLS,mt=(y,p)=>task=='reg'?regM(y,p,Xtr[0].length):clsM(y,p,K),key=task=='reg'?'R2':'F1',out=[];
+for(const[name,fn]of Object.entries(M)){status('Training '+name+'...');await tick();
+try{const m=fn(Xtr,ytr,{K});const pt=Xte.map(m.pred);out.push({name,te:mt(yte,pt),tr:mt(ysub,sub.map(m.pred)),pt,imp:m.imp,m})}catch(e){out.push({name,err:e.message,te:{[key]:-1e9}})}}
+out.sort((a,b)=>b.te[key]-a.te[key]);const b=out[0],gap=b.tr[key]-b.te[key];
+const msg=task=='reg'?`<b>${esc(b.name)}</b> fits best. R&sup2; = ${f3(b.te.R2)} means it explains about ${Math.max(0,Math.round(b.te.R2*100))}% of the variation in ${esc(t)} on unseen data; typical error is about ${fmt(b.te.RMSE)}.`:`<b>${esc(b.name)}</b> fits best. It classifies ${Math.round(b.te.Accuracy*100)}% of unseen rows correctly (F1 = ${f3(b.te.F1)}).`;
+const crit=+$('#aR2').value||.7,sc=b.te[key],checks=[[sc>=crit?'pass':'fail',`Test ${key=='R2'?'R2':'F1'} of ${f3(sc)} ${sc>=crit?'meets':'is below'} your minimum of ${crit}.`],[gap>.15?'warn':'pass',gap>.15?`Possible overfitting: train score ${f3(b.tr[key])} vs test score ${f3(sc)}.`:'No sign of overfitting (train and test scores are close).'],[sc>.99?'warn':'pass',sc>.99?'The score is almost perfect. Check for a feature that gives away the target (data leakage).':'No data leakage signal from the score.'],[idx.length<100?'warn':'pass',idx.length<100?`Only ${idx.length} usable rows. Results may be unstable.`:`${idx.length} usable rows.`]];
+if(task=='cls'){const ct={};idx.forEach(i=>ct[Y(i)]=(ct[Y(i)]||0)+1);const mn=Math.min(...Object.values(ct))/idx.length;checks.push([mn<.1?'warn':'pass',mn<.1?`Target is imbalanced (smallest class ${Math.round(mn*100)}%). Accuracy can mislead, so read F1.`:'Classes are reasonably balanced.'])}
+const gd=b.imp?grp(dz.names,b.imp):null;LAST={model:b.name,sl:task=='reg'?'R2':'F1',sv:f3(sc),tl:'TOP DRIVER',tv:gd?gd[0][0]+' ('+Math.round(gd[0][1])+'%)':'n/a',status:stat(checks)};dash();
+const hd=task=='reg'?['Model','R2 (test)','Adj R2','RMSE','MAE','MAPE %','R2 (train)']:['Model','Accuracy','Precision','Recall','F1','F1 (train)'];
+const rows=out.map(o=>o.err?[esc(o.name),'failed: '+esc(o.err)]:task=='reg'?[esc(o.name),bd(o.te.R2),f3(o.te.AdjR2),f3(o.te.RMSE),f3(o.te.MAE),f3(o.te.MAPE),f3(o.tr.R2)]:[esc(o.name),bd(o.te.Accuracy),f3(o.te.Precision),f3(o.te.Recall),bd(o.te.F1),f3(o.tr.F1)]);
+const csv=[hd,...out.map(o=>o.err?[o.name,'failed']:task=='reg'?[o.name,o.te.R2,o.te.AdjR2,o.te.RMSE,o.te.MAE,o.te.MAPE,o.tr.R2]:[o.name,o.te.Accuracy,o.te.Precision,o.te.Recall,o.te.F1,o.tr.F1])];
+finish(msg+cl.note+chk(checks),hd,rows,csv,i=>{const o=out[i];if(o.err){$('#viz').innerHTML='';return}const c=cc(),nf=F.filter(h=>T[h]=='num'),wiHtml=task=='reg'&&nf.length&&o.m?'<h2 style="margin-top:14px">What-if scenarios</h2><label for="wf">Change this driver</label><select id="wf" style="max-width:260px">'+nf.map(h=>`<option>${esc(h)}</option>`).join('')+'</select><div id="wit"></div>':'';$('#viz').innerHTML=(task=='reg'?'<canvas id="c1"></canvas><canvas id="c2"></canvas>':`<p><b>Confusion matrix</b> (rows = actual, columns = predicted)</p>`+table(['',...L],o.te.cm.map((r,k)=>[L[k],...r])))+(o.imp?'<canvas id="c3" style="height:'+(40+Math.min(dz.names.length,10)*24)+'px"></canvas>':'')+wiHtml;
+if(task=='reg'){const mn=Math.min(...yte,...o.pt),mx=Math.max(...yte,...o.pt);
+plot($('#c1'),[{x:yte,y:o.pt,dot:1,c:c.p},{x:[mn,mx],y:[mn,mx],c:c.mu,dash:1}],{title:'Actual (x) vs predicted (y)'});
+plot($('#c2'),[{x:o.pt,y:o.pt.map((v,k)=>yte[k]-v),dot:1,c:c.p}],{title:'Residuals (actual - predicted) vs predicted'})}
+if(o.imp){const ord=grp(dz.names,o.imp).slice(0,10);bars($('#c3'),ord.map(e=>e[0]),ord.map(e=>e[1]),'Driver impact % (relative importance)')}
+if(wiHtml){const wi=()=>{const h=$('#wf').value,P=k=>avg(te.map(r=>o.m.pred(dz.f(r,{h,k})))),b0=P(1),bv=BV(),cu=CUR();
+$('#wit').innerHTML=table(['Change','Predicted '+t+' (average)','Change vs baseline','Business impact ('+cu+')'],[-20,-10,0,10,20].map(p=>{const v=P(1+p/100);return[(p>0?'+':'')+p+'%'+(p?'':' (baseline)'),f3(v),(v>=b0?'+':'')+f3(v-b0),cu+fmt((v-b0)*bv*n)]}))+'<p class="tip">Business impact = change in the average x value per unit x all '+n+' rows. Scenarios scale the chosen driver in the test rows. They show what the model expects, not proven cause and effect.</p>'};$('#wf').onchange=wi;wi()}})}
+
+async function runTS(t){const d=$('#date').value,h=Math.max(1,+$('#hor').value||6);if(!d)throw Error('This file has no date column.');if(T[t]!='num')throw Error('Pick a numeric target to forecast.');
+const cl=applyClean([t,d]);const mp=new Map();for(let i=0;i<n;i++){const ts=Date.parse(C[d][i]),v=N[t][i];if(cl.ok[i]&&isFinite(ts)&&isFinite(v)){const e=mp.get(ts)||[0,0];e[0]+=v;e[1]++;mp.set(ts,e)}}
+const pts=[...mp.entries()].sort((a,b)=>a[0]-b[0]),xs=pts.map(p=>p[0]),a=pts.map(p=>p[1][0]/p[1][1]);if(a.length<12)throw Error('Need at least 12 dated rows.');
+const gaps=xs.slice(1).map((v,i)=>v-xs[i]).sort((p,q)=>p-q),gd=gaps[gaps.length>>1]/864e5;
+let m=+$('#period').value||(gd<=1.5?7:gd<=8?52:gd<=35?12:gd<=100?4:1);m=Math.max(1,Math.min(m,Math.floor(a.length/3)));
+const nt=Math.max(3,Math.min(h,Math.floor(a.length*.25))),trn=a.slice(0,-nt),tst=a.slice(-nt),out=[];
+for(const[name,fn]of Object.entries(TS)){status('Fitting '+name+'...');await tick();
+try{if(name=='Seasonal Naive'&&m<2)throw Error('needs season length > 1');const p=fn(trn,nt,m);out.push({name,fn,pt:p,te:tsM(tst,p)})}catch(e){out.push({name,err:e.message,te:{RMSE:1e99}})}}
+out.sort((p,q)=>p.te.RMSE-q.te.RMSE);const b=out[0],step_=gaps[gaps.length>>1],ft=Array.from({length:h},(_,i)=>xs[xs.length-1]+step_*(i+1));
+let fb;try{fb=b.fn(a,h,m)}catch(e){fb=[]}const msg=`<b>${esc(b.name)}</b> forecasts best on the last ${nt} points: it misses by about ${f3(b.te.MAPE)}% on average (MAPE), RMSE ${fmt(b.te.RMSE)}. Season length used: ${m}. The shaded band is an approximate 95% range (+/-1.96 x RMSE). Forecast total for the next ${h} periods: ${CUR()}${fmt(fb.reduce((x,y)=>x+y,0)*BV())}.`;
+const crit=+$('#aMAPE').value||15,checks=[[b.te.MAPE<=crit?'pass':'fail',`Test MAPE of ${f3(b.te.MAPE)}% ${b.te.MAPE<=crit?'is within':'is above'} your maximum of ${crit}%.`],[a.length<24?'warn':'pass',a.length<24?`Only ${a.length} dated points. Longer history gives safer forecasts.`:`${a.length} dated points.`],[m>1&&a.length<2*m?'warn':'pass',m>1&&a.length<2*m?'The series is shorter than 2 full seasons, so seasonal methods may be unreliable.':'Enough history for the season length used.']];
+LAST={model:b.name,sl:'MAPE',sv:f3(b.te.MAPE)+'%',tl:'TREND',tv:fb.length?(fb[fb.length-1]>=a[a.length-1]?'Up':'Down'):'n/a',status:stat(checks)};dash();
+const hd=['Model','MAE','RMSE','MAPE %','sMAPE %'],rows=out.map(o=>o.err?[esc(o.name),'failed: '+esc(o.err)]:[esc(o.name),f3(o.te.MAE),f3(o.te.RMSE),bdMape(o.te.MAPE),f3(o.te.sMAPE)]);
+const csv=[hd,...out.map(o=>o.err?[o.name,'failed']:[o.name,o.te.MAE,o.te.RMSE,o.te.MAPE,o.te.sMAPE])],xl=v=>new Date(v).toISOString().slice(0,10);
+finish(msg+cl.note+chk(checks),hd,rows,csv,i=>{const o=out[i];if(o.err){$('#viz').innerHTML='';return}const c=cc();let fc;try{fc=o.fn(a,h,m)}catch(e){fc=[]}const r=o.te.RMSE*1.96;
+$('#viz').innerHTML='<canvas id="c1"></canvas><h2 style="margin-top:14px">Forecast table</h2>'+table(['Date','Forecast','Lower (approx)','Upper (approx)'],ft.map((x,k)=>[xl(x),f3(fc[k]),f3(fc[k]-r),f3(fc[k]+r)]))+'<p class="tip">Total forecast: '+CUR()+fmt(fc.reduce((p,q)=>p+q,0)*BV())+' (value per unit x forecast).</p>';
+plot($('#c1'),[{x:xs,y:a,c:BLUE,n:'Actual'},{x:xs.slice(-nt),y:o.pt,c:TEAL,dash:1,n:'Test fit'},{x:ft,y:fc,c:c.p,n:'Forecast',lo:fc.map(v=>v-r),hi:fc.map(v=>v+r)}].map(s=>s.n=='Forecast'?{...s,x:[xs[xs.length-1],...ft],y:[a[a.length-1],...fc],lo:[a[a.length-1],...fc.map(v=>v-r)],hi:[a[a.length-1],...fc.map(v=>v+r)]}:s),{title:o.name+' - '+t,xl})})}
+/* ================= v2: Business Intelligence, Analyst, Root Cause, Scenarios, Recommendations, Reports ================= */
+const pad=x=>String(x).padStart(2,'0');
+function isoOf(x){if(/^\d{4}-\d\d-\d\d/.test(x))return x.slice(0,10);const t=new Date(x);return isNaN(t)?'':t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
+function cloneObj(o){const r={};for(const k in o)r[k]=o[k].slice();return r}
+function csvSafe(c){c=c==null?'':c;return typeof c=='string'&&/^[=+\-@\t\r]/.test(c)&&!/^[-+]?\d*\.?\d+(e[-+]?\d+)?$/i.test(c)?"'"+c:String(c)}
+function dlCSV(rows,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>'"'+csvSafe(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click()}
+const ALL=()=>Array.from({length:n},(_,i)=>i);
+function pear(a,b){const p=a.map((v,i)=>[v,b[i]]).filter(q=>isFinite(q[0])&&isFinite(q[1]));if(p.length<3)return NaN;const x=p.map(q=>q[0]),y=p.map(q=>q[1]),mx=avg(x),my=avg(y);let s=0,u=0,w=0;p.forEach((_,i)=>{s+=(x[i]-mx)*(y[i]-my);u+=(x[i]-mx)**2;w+=(y[i]-my)**2});return s/Math.sqrt(u*w||1)}
+function rank(a){const o=a.map((v,i)=>[v,i]).filter(q=>isFinite(q[0])).sort((p,q)=>p[0]-q[0]),r=Array(a.length).fill(NaN);let i=0;while(i<o.length){let j=i;while(j+1<o.length&&o[j+1][0]==o[i][0])j++;const av=(i+j)/2+1;for(let k=i;k<=j;k++)r[o[k][1]]=av;i=j+1}return r}
+const spear=(a,b)=>pear(rank(a),rank(b));
+
+/* ----- roles, quality ----- */
+function roles(){const oc=H.slice(0,NC0),nums=oc.filter(h=>T[h]=='num'),f=re=>nums.find(h=>re.test(h.toLowerCase()));
+const rev=f(/revenue|sales|turnover|income|amount/),cost=nums.find(h=>/cost|expense|spend|cogs/i.test(h)&&h!==rev);
+return{rev,cost,profit:nums.find(h=>/profit|earning/i.test(h)),date:oc.find(h=>T[h]=='date'),dims:oc.filter(h=>T[h]=='cat'&&new Set(C[h]).size>=2&&new Set(C[h]).size<=30)}}
+function qualityIssues(){const o={empty:[],constant:[],incons:[],badDates:[],neg:[]};
+H.slice(0,NC0).forEach(h=>{const ne=C[h].filter(x=>x!=='');if(!ne.length){o.empty.push(h);return}if(new Set(ne).size==1&&n>1)o.constant.push(h);
+if(T[h]=='cat'){const m={};ne.forEach(x=>{const k=x.toLowerCase().replace(/\s+/g,' ').trim();(m[k]=m[k]||new Set()).add(x)});if(Object.values(m).some(s=>s.size>1))o.incons.push(h)}
+if(T[h]=='date'&&ne.some(x=>!isFinite(Date.parse(x))))o.badDates.push(h);
+if(T[h]=='num'&&/price|qty|quantity|units|amount|sales|revenue|cost|age/i.test(h)&&N0[h].some(x=>x<0))o.neg.push(h)});return o}
+function qHtml(q,ok){const L=[['empty','Empty columns','warn'],['constant','Columns with a single repeated value','info'],['incons','Inconsistent spelling or case in categories','warn'],['badDates','Invalid dates in','warn'],['neg','Suspicious negative values in','warn']];
+return L.filter(x=>q[x[0]].length).map(x=>ok(x[2],x[1]+': '+esc(q[x[0]].join(', '))+'.')).join('')}
+
+/* ----- dashboard extras ----- */
+function dashX(){try{const has=H.length&&STAT;$('#ds').textContent=has?FN+' · '+n+' rows':'No dataset';
+$('#ins').innerHTML=has?insights().map(x=>'<p>'+x+'</p>').join('')||'<p class="tip">Not enough columns for insights.</p>':'<p class="tip">Insights appear after you load data.</p>';
+$('#drec').innerHTML=has?recs().slice(0,3).map(r=>`<div class="chk ${r.p=='High'?'warn':'info'}">[${r.p.toUpperCase()}] ${esc(r.t)}: ${esc(r.f)}</div>`).join('')||'<p class="tip">No recommendations yet.</p>':'<p class="tip">Recommendations appear after you load data.</p>'}catch(e){}}
+
+/* ----- business intelligence ----- */
+function fillBI(){if(!H.length)return;const R=roles(),oc=H.slice(0,NC0),nums=oc.filter(h=>T[h]=='num'),opt=(a,none)=>(none?'<option value="">(none)</option>':'')+a.map(h=>`<option>${esc(h)}</option>`).join('');
+$('#bm').innerHTML=opt(nums);$('#bc').innerHTML=opt(nums,1);$('#bd').innerHTML=opt(oc.filter(h=>T[h]=='date'),1);$('#bg').innerHTML=opt(R.dims,1);
+if(R.rev)$('#bm').value=R.rev;$('#bc').value=R.cost&&R.cost!==$('#bm').value?R.cost:'';$('#bd').value=R.date||'';$('#bg').value=R.dims[0]||'';
+$('#rm').innerHTML=opt(nums);$('#rd').innerHTML=opt(oc.filter(h=>T[h]=='date'));$('#rg').innerHTML=opt(R.dims);$('#rm').value=$('#bm').value;$('#rd').value=R.date||'';$('#rg').value=R.dims[0]||'';
+$('#bf1').value='';$('#bf2').value='';fillFV()}
+function fillFV(){const g=$('#bg').value;$('#bfv').innerHTML='<option value="">All</option>'+(g?[...new Set(C[g])].filter(x=>x!=='').sort().map(x=>`<option>${esc(x)}</option>`).join(''):'')}
+function rowMask(){const d=$('#bd').value,g=$('#bg').value,f1=$('#bf1').value,f2=$('#bf2').value,gv=$('#bfv').value,ix=[];
+for(let i=0;i<n;i++){if(d&&(f1||f2)){const k=isoOf(C[d][i]);if(!k||(f1&&k<f1)||(f2&&k>f2))continue}if(g&&gv&&C[g][i]!==gv)continue;ix.push(i)}return ix}
+function sumBy(ix,m,g){const o={};ix.forEach(i=>{const v=N0[m][i];if(!isFinite(v))return;const k=C[g][i]||'(blank)';o[k]=(o[k]||0)+v});return o}
+function series(ix,m,d){const mon=new Set(ix.map(i=>isoOf(C[d][i]).slice(0,7)).filter(Boolean)),gran=mon.size>=3?7:10,o={};
+ix.forEach(i=>{const v=N0[m][i],k=isoOf(C[d][i]).slice(0,gran);if(!k||!isFinite(v))return;o[k]=(o[k]||0)+v});const ks=Object.keys(o).sort();return{keys:ks,vals:ks.map(k=>o[k]),gran}}
+function biCalc(){if(!H.length)return null;const m=$('#bm').value,c=$('#bc').value,d=$('#bd').value,g=$('#bg').value;if(!m)return null;const ix=rowMask(),vals=ix.map(i=>N0[m][i]).filter(isFinite),sum=vals.reduce((a,b)=>a+b,0),
+K=[{l:'TOTAL '+m.toUpperCase(),v:fmt(sum),f:'Σ '+m,s:m},{l:'AVERAGE PER RECORD',v:fmt(avg(vals)),f:'Σ '+m+' ÷ number of records',s:m},{l:'RECORDS',v:ix.length,f:'rows left after filters',s:'all columns'}];
+let cost=null,profit=null,margin=null,ser=null,growth=null,seg=null;
+if(c){cost=ix.map(i=>N0[c][i]).filter(isFinite).reduce((a,b)=>a+b,0);profit=sum-cost;margin=sum?profit/sum*100:null;
+K.push({l:'TOTAL '+c.toUpperCase(),v:fmt(cost),f:'Σ '+c,s:c},{l:'PROFIT',v:fmt(profit),f:'Σ '+m+' − Σ '+c,s:m+', '+c},{l:'PROFIT MARGIN',v:margin==null?'-':f3(margin)+'%',f:'(Σ '+m+' − Σ '+c+') ÷ Σ '+m,s:m+', '+c})}
+if(d){ser=series(ix,m,d);if(ser.keys.length>=2){const a=ser.vals[ser.vals.length-1],b=ser.vals[ser.vals.length-2];growth=b?(a-b)/Math.abs(b)*100:null;
+K.push({l:'LATEST PERIOD vs PREVIOUS',v:growth==null?'-':(growth>=0?'+':'')+f3(growth)+'%',f:'('+ser.keys[ser.keys.length-1]+' − '+ser.keys[ser.keys.length-2]+') ÷ previous, '+(ser.gran==7?'monthly':'daily')+' totals',s:m+', '+d})}}
+if(g)seg=Object.entries(sumBy(ix,m,g)).sort((a,b)=>b[1]-a[1]);return{K,ix,sum,cost,profit,margin,ser,growth,seg,m,c,d,g}}
+function renderBI(){const b=biCalc();if(!b){$('#bik').innerHTML='<p class="tip">Load a dataset with at least one numeric column.</p>';return}
+$('#bik').innerHTML=b.K.map(k=>`<div class="kpi"><span>${esc(k.l)}</span><b>${esc(k.v)}</b><em class="fm">Formula: ${esc(k.f)}<br>Source: ${esc(k.s)}</em></div>`).join('');
+const c=cc(),cv1=$('#cb1'),cv2=$('#cb2');
+if(b.ser&&b.ser.keys.length>1)plot(cv1,[{x:b.ser.vals.map((_,i)=>i),y:b.ser.vals,c:c.p,n:b.m}],{title:b.m+' by '+(b.ser.gran==7?'month':'day'),xl:v=>b.ser.keys[Math.round(v)]||''});else{const[g]=setup(cv1);g.fillStyle=c.mu;g.fillText('Choose a date column to see the trend.',10,30)}
+if(b.seg&&b.seg.length){const t=b.seg.slice(0,10);cv2.style.height=(40+t.length*24)+'px';bars(cv2,t.map(x=>x[0]),t.map(x=>Math.max(0,x[1])),b.m+' by '+b.g+' (top '+t.length+')')}else{const[g]=setup(cv2);g.fillStyle=c.mu;g.fillText('Choose a segment column to compare groups.',10,30)}
+if(b.seg){const cs=b.c?sumBy(b.ix,b.c,b.g):null,rows=b.seg.map(([k,v],i)=>{const mg=cs&&v?(v-(cs[k]||0))/v*100:null;return[k,fmt(v),(b.sum?v/b.sum*100:0).toFixed(1)+'%',mg==null?'-':mg.toFixed(1)+'%',i<3?'Top performer':i>=b.seg.length-3&&b.seg.length>5?'Underperforming':'']});
+$('#bit').innerHTML=table(['Segment','Total','Share','Margin','Position'],rows)}else $('#bit').innerHTML='<p class="tip">No segment column selected.</p>'}
+function insights(){const b=biCalc(),o=[];if(!b)return o;o.push(`Total ${esc(b.m)} is <b>${fmt(b.sum)}</b> across ${b.ix.length} records.`);
+if(b.seg&&b.seg.length>1&&b.sum){const t=b.seg[0],l=b.seg[b.seg.length-1];o.push(`<b>${esc(t[0])}</b> is the largest ${esc(b.g)}, with ${(t[1]/b.sum*100).toFixed(1)}% of ${esc(b.m)}. The smallest is <b>${esc(l[0])}</b> (${(l[1]/b.sum*100).toFixed(1)}%).`)}
+if(b.margin!=null)o.push(`Profit margin is <b>${f3(b.margin)}%</b> (${esc(b.m)} minus ${esc(b.c)}).`);
+if(b.growth!=null)o.push(`The latest ${b.ser.gran==7?'month':'day'} (${b.ser.keys[b.ser.keys.length-1]}) is <b>${b.growth>=0?'+':''}${f3(b.growth)}%</b> versus the previous one.`);return o}
+
+/* ----- root cause ----- */
+function rcCalc(m,d,g,mode){if(!m||!d||!g)return{err:'Choose a metric, a date column and a segment column.'};const ix=[];for(let i=0;i<n;i++)if(isoOf(C[d][i]))ix.push(i);
+const sr=series(ix,m,d);if(sr.keys.length<2)return{err:'The date column needs at least 2 periods.'};let cK,pK;
+if(mode=='last'){cK=[sr.keys.length-1];pK=[sr.keys.length-2]}else{const h=sr.keys.length>>1;pK=[...Array(h).keys()];cK=[...Array(sr.keys.length-h).keys()].map(x=>x+h)}
+const cs=new Set(cK.map(k=>sr.keys[k])),ps=new Set(pK.map(k=>sr.keys[k])),cur={},prev={};
+ix.forEach(i=>{const v=N0[m][i];if(!isFinite(v))return;const k=isoOf(C[d][i]).slice(0,sr.gran),s=C[g][i]||'(blank)';if(cs.has(k))cur[s]=(cur[s]||0)+v;else if(ps.has(k))prev[s]=(prev[s]||0)+v});
+const fc=mode=='last'?1:cs.size,fp=mode=='last'?1:ps.size,segs=[...new Set([...Object.keys(cur),...Object.keys(prev)])],
+rows=segs.map(s=>({s,cur:(cur[s]||0)/fc,prev:(prev[s]||0)/fp})).map(r=>({...r,d:r.cur-r.prev})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)),
+tc=rows.reduce((a,r)=>a+r.cur,0),tp=rows.reduce((a,r)=>a+r.prev,0),dt=tc-tp,tot=rows.reduce((a,r)=>a+Math.abs(r.d),0)||1;let cum=0;
+rows.forEach(r=>{r.share=dt?r.d/dt*100:0;cum+=Math.abs(r.d);r.cum=cum/tot*100});
+return{m,d,g,sr,cK:[...cs],pK:[...ps],tc,tp,dt,rows,mode}}
+function rcSummary(r,k){const up=r.dt>=0,pct=r.tp?r.dt/Math.abs(r.tp)*100:null,per=r.mode=='last'?'between '+r.pK[0]+' and '+r.cK[0]:'(second half vs first half, per-period average)';
+return`<p><b>Observed fact:</b> ${esc(r.m)} ${up?'rose':'fell'} from ${fmt(r.tp)} to ${fmt(r.tc)} ${esc(per)}, a change of ${fmt(r.dt)}${pct==null?'':' ('+(pct>=0?'+':'')+pct.toFixed(1)+'%'}).</p><p>Largest contributors by ${esc(r.g)}: ${r.rows.slice(0,k).map(x=>`<b>${esc(x.s)}</b> (${x.d>=0?'+':''}${fmt(x.d)}, ${x.share.toFixed(0)}% of the net change)`).join('; ')}.</p><p class="tip">These are contributors to the change, not proven causes.</p>`}
+function renderRC(){const out=$('#rcout');if(!H.length){out.innerHTML='<p class="tip">Load a dataset first.</p>';return}
+const m=$('#rm').value,d=$('#rd').value,g=$('#rg').value,r=rcCalc(m,d,g,$('#rmode').value);if(r.err){out.innerHTML='<div class="card"><p>'+esc(r.err)+'</p></div>';return}
+const cor=H.slice(0,NC0).filter(h=>T[h]=='num'&&h!==m).map(h=>[h,pear(N0[m],N0[h]),spear(N0[m],N0[h])]).filter(x=>isFinite(x[1])).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,5),w=r.rows[0];
+out.innerHTML=`<div class="card"><h2>1. Observed facts</h2>${rcSummary(r,3)}</div>
+<div class="card"><h2>Variance and Pareto by ${esc(g)}</h2><div class="tw">${table([g,'Previous','Current','Change','Share of net change','Cumulative % of movement'],r.rows.map(x=>[x.s,fmt(x.prev),fmt(x.cur),(x.d>=0?'+':'')+fmt(x.d),x.share.toFixed(1)+'%',x.cum.toFixed(0)+'%']))}</div><canvas id="crc" style="height:${40+Math.min(10,r.rows.length)*24}px"></canvas></div>
+<div class="card"><h2>2. Statistical associations</h2>${cor.length?table(['Column','Pearson r','Spearman rho'],cor.map(x=>[x[0],f3(x[1]),f3(x[2])]))+'<p class="tip">Association means the columns move together in this data. It does not show that one causes the other.</p>':'<p class="tip">No other numeric columns to compare.</p>'}</div>
+<div class="card"><h2>3. Potential explanations (hypotheses to test)</h2><p>${w?`The biggest mover is <b>${esc(w.s)}</b>. To find out why, check whether volume, price, cost or customer mix changed for ${esc(w.s)} in the later period, and whether anything operational happened then.`:'No segment movement found.'}</p><h2 style="margin-top:12px">4. Confirmed causal relationships</h2><p>None. Confirming a cause needs controlled evidence (for example an experiment) that this dataset does not contain.</p></div>`;
+const t=r.rows.slice(0,10);bars($('#crc'),t.map(x=>x.s+(x.d<0?' (down)':' (up)')),t.map(x=>Math.abs(x.d)),'Size of change by '+g+' (absolute)')}
+
+/* ----- offline analyst ----- */
+function answer(q){if(!H.length)return'<p>Load a dataset first on the Data Workspace page.</p>';
+const ql=q.toLowerCase(),oc=H.slice(0,NC0),R=roles(),nums=oc.filter(h=>T[h]=='num'),hit=oc.slice().sort((a,b)=>b.length-a.length).filter(h=>ql.includes(h.toLowerCase())),
+wantProfit=/profit|margin/.test(ql)&&!hit.some(h=>T[h]=='num'),
+m=hit.find(h=>T[h]=='num')||(wantProfit&&R.profit)||(/revenue|sales|income/.test(ql)&&R.rev)||(/cost|expense/.test(ql)&&R.cost)||$('#bm').value||nums[0],
+g=hit.find(h=>T[h]=='cat')||R.dims.find(h=>new RegExp(/region|area|zone/.test(ql)?'region|area|zone':/product|item|categ/.test(ql)?'product|item|categ':'^$','i').test(h))||$('#bg').value||R.dims[0],
+d=$('#bd').value||R.date,ix=ALL(),ev=s=>`<p class="tip">Evidence: ${s}</p>`,lim='<p class="tip">Limits: this describes your dataset only. It shows associations, not proven causes.</p>';
+if(!m)return'<p>This dataset has no numeric column, so I cannot calculate totals or trends.</p>';
+const dw=(ql.match(/\b(product|item|category|customer|client|region|area|zone|store|channel|city|country|state|segment|department|branch|supplier|salesperson|employee)/)||[])[1];
+if(dw&&!hit.some(h=>T[h]=='cat')&&!R.dims.some(h=>new RegExp(dw,'i').test(h))&&!(/region|area|zone/.test(dw)&&R.dims.some(h=>/region|area|zone/i.test(h)))&&!(/product|item|categ/.test(dw)&&R.dims.some(h=>/product|item|categ/i.test(h))))return'<p>I could not find a column for "'+esc(dw)+'" in this dataset. Category columns available: '+(R.dims.length?esc(R.dims.join(', ')):'none')+'. Ask again using one of these.</p>';
+if(/why|reason|driver|declin|decreas|drop|fell|fall|cause|increase/.test(ql)&&!/trend|correlat/.test(ql)){if(m&&d&&g){const r=rcCalc(m,d,g,'last');return r.err?'<p>'+esc(r.err)+'</p>':rcSummary(r,3)+ev(`period totals of ${esc(m)} by ${esc(g)}, using ${esc(d)}`)+lim}
+return'<p>To investigate a change I need: '+[!m&&'a numeric metric',!d&&'a date column',!g&&'a category column'].filter(Boolean).join(', ')+'.</p>'}
+if(/correlat|relationship|affect|influence|associated|depend|what drives/.test(ql)){const o=nums.filter(h=>h!==m).map(h=>[h,pear(N0[m],N0[h]),spear(N0[m],N0[h])]).filter(x=>isFinite(x[1])).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,5);
+return o.length?`<p>Columns most associated with <b>${esc(m)}</b>:</p>`+table(['Column','Pearson r','Spearman rho'],o.map(x=>[x[0],f3(x[1]),f3(x[2])]))+ev('correlations across all rows')+lim:'<p>There are no other numeric columns to compare.</p>'}
+if(/trend|growth|over time|monthly|seasonal|pattern/.test(ql)){if(!d)return'<p>I need a date column for trends. None was detected.</p>';const s=series(ix,m,d);if(s.keys.length<2)return'<p>The date column has fewer than 2 periods.</p>';
+const sl=ridge(s.vals.map((_,i)=>[i]),s.vals,0),slope=sl.pred([1])-sl.pred([0]),pk=s.vals.indexOf(Math.max(...s.vals)),lo=s.vals.indexOf(Math.min(...s.vals)),ch=s.vals[0]?(s.vals[s.vals.length-1]-s.vals[0])/Math.abs(s.vals[0])*100:null;
+return`<p><b>${esc(m)}</b> across ${s.keys.length} ${s.gran==7?'months':'days'}: from ${fmt(s.vals[0])} (${s.keys[0]}) to ${fmt(s.vals[s.vals.length-1])} (${s.keys[s.keys.length-1]})${ch==null?'':', a change of '+(ch>=0?'+':'')+ch.toFixed(1)+'%'}. The fitted trend moves about ${fmt(slope)} per period. Highest: ${s.keys[pk]} (${fmt(s.vals[pk])}). Lowest: ${s.keys[lo]} (${fmt(s.vals[lo])}).</p>`+ev(`${esc(m)} summed by ${s.gran==7?'month':'day'} using ${esc(d)}; straight-line fit`)+lim}
+if(/forecast|predict|next/.test(ql)&&d){const s=series(ix,m,d);if(s.keys.length<6)return'<p>I need at least 6 periods of history for a forecast.</p>';const f=TS['Holt (trend)'](s.vals,3);
+return`<p>A simple Holt trend extrapolation gives the next 3 periods of <b>${esc(m)}</b>: ${f.map(v=>fmt(v)).join(', ')}.</p><p class="tip">This is not a tested model. Use Run Analysis, Time series for a validated forecast with error metrics.</p>`+ev('Holt linear trend on '+s.keys.length+' periods')}
+if(/highest|top|best|largest|most|biggest|lowest|bottom|worst|least|underperform|smallest|weak/.test(ql)){if(!g)return'<p>I need a category column (for example region or product). None was detected.</p>';
+let o,lab=m;if(wantProfit&&!R.profit){const c=$('#bc').value||R.cost,rv=$('#bm').value||R.rev;if(!c||!rv)return'<p>I cannot calculate profit because there is no profit column and no cost column.</p>';const a=sumBy(ix,rv,g),b=sumBy(ix,c,g);o=Object.keys(a).map(k=>[k,a[k]-(b[k]||0)]);lab=`profit (${rv} minus ${c})`}else if(wantProfit&&R.profit){lab=R.profit;o=Object.entries(sumBy(ix,R.profit,g))}else o=Object.entries(sumBy(ix,m,g));
+o.sort((a,b)=>b[1]-a[1]);const low=/lowest|bottom|worst|least|underperform|smallest|weak/.test(ql),t=low?o[o.length-1]:o[0],tot=o.reduce((a,x)=>a+x[1],0);
+return`<p>The ${low?'lowest':'highest'} ${esc(g)} for ${esc(lab)} is <b>${esc(t[0])}</b> with ${fmt(t[1])}${tot>0?' ('+(t[1]/tot*100).toFixed(1)+'% of the total)':''}.</p>`+table([g,lab],o.slice(0,6).map(x=>[x[0],fmt(x[1])]))+ev(`${esc(lab)} summed by ${esc(g)} over ${n} rows`)+lim}
+if(/average|mean/.test(ql)){const v=N0[m].filter(isFinite);return`<p>The average ${esc(m)} per record is <b>${fmt(avg(v))}</b> (${v.length} values).</p>`+ev('mean of '+esc(m))}
+if(/total|sum/.test(ql)){const v=N0[m].filter(isFinite);return`<p>The total ${esc(m)} is <b>${fmt(v.reduce((a,b)=>a+b,0))}</b> across ${v.length} records.</p>`+ev('sum of '+esc(m))}
+if(/maximum|max\b|minimum|min\b/.test(ql)){const v=N0[m].filter(isFinite);return`<p>${esc(m)} ranges from <b>${fmt(Math.min(...v))}</b> to <b>${fmt(Math.max(...v))}</b>.</p>`+ev('min and max of '+esc(m))}
+if(/how many|count|records|rows/.test(ql))return`<p>The dataset has <b>${n}</b> rows and <b>${NC0}</b> columns.</p>`+ev('row and column count');
+if(/focus|recommend|should|risk|action|next month/.test(ql)){const r=recs().slice(0,5);return r.length?'<p>Based on calculated findings:</p>'+r.map(x=>`<div class="chk ${x.p=='High'?'warn':'info'}">[${x.p.toUpperCase()}] ${esc(x.t)}: ${esc(x.f)} Action: ${esc(x.a)}</div>`).join('')+'<p class="tip">See the Recommendations page for evidence and limits.</p>':'<p>No clear risks were found from the available columns.</p>'}
+return'<p>I could not match that question to a calculation I can do offline. Try asking about totals, averages, the top or lowest segment, trends, why something changed, correlations, forecasts, or what to focus on. Mention a column name for best results.</p>'}
+let CHAT=[];
+function renderAsk(){if(!H.length){$('#chips').innerHTML='';$('#chat').innerHTML='<p class="tip">Load a dataset to start.</p>';return}
+const m=$('#bm').value,g=$('#bg').value,qs=[`What is the total ${m}?`,g?`Which ${g} has the highest ${m}?`:'',g?`Which ${g} has the lowest ${m}?`:'',`What is the trend of ${m}?`,`Why did ${m} change?`,`What drives ${m}?`,'What should management focus on?'].filter(Boolean);
+$('#chips').innerHTML=qs.map(x=>`<button class="ghost chip2">${esc(x)}</button>`).join(' ');$('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>doAsk(b.textContent));
+$('#chat').innerHTML=CHAT.map(c=>`<div class="bub me">${esc(c.q)}</div><div class="bub ai">${c.a}</div>`).join('')||'<p class="tip">Ask a question or tap a suggestion.</p>'}
+function doAsk(q){q=(q||'').trim();if(!q)return;let a;try{a=answer(q)}catch(e){a='<p>Sorry, that calculation failed: '+esc(e.message)+'</p>'}CHAT.push({q,a});$('#q').value='';renderAsk();const c=$('#chat');c.scrollTop=c.scrollHeight}
+
+/* ----- recommendations ----- */
+function recs(){const out=[];if(!H.length)return out;const s=STAT,b=biCalc(),mk=(p,h,t,f,e,i,a,o,k,me,l)=>out.push({p,h,t,f,e,i,a,o,k,me,l});
+if(s){const mp=s.mc/(n*NC0);if(mp>.05)mk('High','Immediate','Fix missing data before relying on results',`${(mp*100).toFixed(1)}% of cells are missing (${s.mc} cells).`,'Data Quality page, missing values per column','Missing values can distort totals, averages and models.','Find out why values are missing, then fill or remove them using Data Quality, Apply cleaning.','Cleaner data and more reliable results (qualitative).','Data health score','Re-check the score after cleaning','Filling values makes assumptions.');
+if(s.dup>0)mk('Medium','Immediate','Remove duplicate records',`${s.dup} duplicate rows were found.`,'Data Quality page','Duplicates can overstate totals.','Confirm they are true duplicates, then remove them in Apply cleaning.','Totals closer to reality (qualitative).','Record count','Compare totals before and after','Some repeated rows may be genuine.')}
+if(b&&b.seg&&b.seg.length>=3&&b.sum>0){const t=b.seg[0],sh=t[1]/b.sum*100;if(sh>40)mk('Medium','Short-term','Reduce dependence on '+t[0],`${t[0]} brings ${sh.toFixed(1)}% of total ${b.m}.`,`Σ ${b.m} by ${b.g}`,'If this segment weakens, the total falls sharply.',`Grow the other ${b.g} values and protect key business in ${t[0]}.`,'A more balanced revenue base (qualitative).',`Share of ${b.m} from the top ${b.g}`,'Track the top share monthly','High concentration may be intentional.')}
+if(b&&b.c&&b.g&&b.margin!=null){const rv=sumBy(b.ix,b.m,b.g),cs=sumBy(b.ix,b.c,b.g);Object.keys(rv).forEach(k=>{const sh=rv[k]/b.sum*100,mg=rv[k]?(rv[k]-(cs[k]||0))/rv[k]*100:0;if(sh>=10&&mg<b.margin-10)mk('High','Short-term','Low margin in '+k,`${k} is ${sh.toFixed(1)}% of ${b.m} but its margin is ${mg.toFixed(1)}% versus ${b.margin.toFixed(1)}% overall.`,`Margin by ${b.g} (${b.m} minus ${b.c})`,'High volume with weak margin limits profit.',`Review cost drivers and pricing for ${k}.`,'Possible margin improvement (qualitative).','Profit margin of '+k,'Compare margin per segment monthly',`The cost column (${b.c}) may not include every cost.`)})}
+if(b&&b.ser&&b.ser.vals.length>=4){const l=b.ser.vals.slice(-3);if(l[0]>l[1]&&l[1]>l[2])mk('High','Immediate','Declining trend in '+b.m,`${b.m} fell in each of the last 3 periods (${l.map(fmt).join(' then ')}).`,'Trend by period, Business Intelligence page','A sustained fall reduces results if it continues.','Use Root Cause to find the segments driving the fall and act on the largest contributors.','Earlier detection of the problem (qualitative).',b.m+' by period','Watch the next period total','Three periods can be chance or seasonality.');else if(l[0]<l[1]&&l[1]<l[2])mk('Low','Long-term','Build on rising '+b.m,`${b.m} rose in each of the last 3 periods (${l.map(fmt).join(' then ')}).`,'Trend by period','Momentum is an opportunity to invest where growth is strongest.','Identify which segments grow fastest and support them.','Sustained growth (qualitative).',b.m+' by period','Track growth by segment','Growth can reverse.')}
+if(b&&b.m&&b.d&&b.g){const r=rcCalc(b.m,b.d,b.g,'last');if(!r.err&&r.dt<0){const w=r.rows.find(x=>x.d<0);if(w)mk('High','Immediate','Investigate the drop in '+w.s,`${b.m} fell by ${fmt(-r.dt)} in the latest period and ${w.s} moved by ${fmt(w.d)}.`,`Variance by ${b.g}, ${r.pK[0]} vs ${r.cK[0]}`,'This segment explains a large part of the decline.',`Check volume, price and cost changes for ${w.s}.`,'Targeted fix instead of broad action (qualitative).',b.m,'Compare the segment next period','Association with the drop is not proof of cause.')}}
+return out.sort((a,b)=>({High:0,Medium:1,Low:2}[a.p]-{High:0,Medium:1,Low:2}[b.p]))}
+function recHtml(L){if(!L.length)return'<p class="tip">No recommendations yet. Add value, cost, date and category columns so findings can be calculated.</p>';
+return[['Immediate','Immediate actions'],['Short-term','Short-term improvements'],['Long-term','Long-term strategic initiatives']].map(([k,t])=>{const X=L.filter(r=>r.h==k);return X.length?`<h3>${t}</h3>`+X.map(r=>`<div class="rec"><b>${esc(r.t)}</b> <span class="badge ${r.p=='High'?'r':r.p=='Medium'?'y':'g'}">${r.p} priority</span><p><u>Finding:</u> ${esc(r.f)}</p><p><u>Evidence:</u> ${esc(r.e)}</p><p><u>Business impact:</u> ${esc(r.i)}</p><p><u>Suggested action:</u> ${esc(r.a)}</p><p><u>Expected outcome:</u> ${esc(r.o)}</p><p><u>KPI:</u> ${esc(r.k)} | <u>Measure by:</u> ${esc(r.me)}</p><p class="tip">Assumptions and limits: ${esc(r.l)}</p></div>`).join(''):''}).join('')}
+function renderRec(){$('#recout').innerHTML=H.length?recHtml(recs()):'<p class="tip">Load a dataset first.</p>'}
+
+/* ----- scenarios ----- */
+let SC=[];
+function scCalc(){const b=biCalc();if(!b)return null;const p=+$('#sp').value/100,v=+$('#sv').value/100,c=+$('#sc2').value/100;return{b,p,v,c,R:b.sum,Cc:b.cost,r2:b.sum*(1+p)*(1+v),c2:b.cost==null?null:b.cost*(1+v)*(1+c)}}
+function renderSC(){const x=scCalc();$('#spo').textContent=$('#sp').value+'%';$('#svo').textContent=$('#sv').value+'%';$('#sco').textContent=$('#sc2').value+'%';
+if(!x){$('#scout').innerHTML='<p class="tip">Load a dataset with a numeric value column.</p>';return}
+const row=(l,a,b)=>[l,fmt(a),fmt(b),(b-a>=0?'+':'')+fmt(b-a),a?((b-a)/Math.abs(a)*100>=0?'+':'')+((b-a)/Math.abs(a)*100).toFixed(1)+'%':'-'],rows=[row(x.b.m,x.R,x.r2)];
+if(x.Cc!=null){rows.push(row(x.b.c,x.Cc,x.c2),row('Profit',x.R-x.Cc,x.r2-x.c2))}
+$('#scout').innerHTML=`<div class="card"><h2>Scenario result (simulated)</h2>${table(['Item','Baseline','Scenario','Difference','Change'],rows)}<p class="tip">Assumptions: value = baseline × (1 + price change) × (1 + volume change). Cost = baseline × (1 + volume change) × (1 + cost change), so cost moves with volume. These are simulated outcomes, not actual business results.</p></div>`+
+(SC.length?`<div class="card"><h2>Saved scenarios</h2>${table(['Name','Price','Volume','Cost','Value','Cost','Profit'],SC.map(s=>[s.n,s.p+'%',s.v+'%',s.c+'%',fmt(s.r),s.k==null?'-':fmt(s.k),s.k==null?'-':fmt(s.r-s.k)]))}<canvas id="csc" style="height:${40+SC.length*24}px"></canvas></div>`:'');
+if(SC.length){const hasC=SC.every(s=>s.k!=null);bars($('#csc'),SC.map(s=>s.n+(hasC&&s.r-s.k<0?' (loss)':'')),SC.map(s=>hasC?Math.abs(s.r-s.k):s.r),hasC?'Profit by scenario (absolute)':'Value by scenario')}}
+function addSC(){const x=scCalc();if(!x)return;if(SC.length>=6)SC.shift();SC.push({n:'Scenario '+(SC.length+1),p:+$('#sp').value,v:+$('#sv').value,c:+$('#sc2').value,r:x.r2,k:x.c2});renderSC()}
+
+/* ----- reports ----- */
+function kpiRows(){const b=biCalc();return b?[['KPI','Value','Formula','Source columns'],...b.K.map(k=>[k.l,k.v,k.f,k.s])]:[['KPI','Value']]}
+function exportKPI(){if(H.length)dlCSV(kpiRows(),'kpis.csv')}
+function exportData(){if(H.length)dlCSV([H.slice(0,NC0),...Array.from({length:n},(_,i)=>H.slice(0,NC0).map(h=>C[h][i]))],'cleaned-data.csv')}
+function buildReport(){const out=$('#rpt');if(!H.length){out.innerHTML='<p class="tip">Load a dataset first.</p>';return}
+const on=id=>$('#'+id).checked,b=biCalc(),s=STAT,h=[],sec=(t,x)=>h.push(`<div class="rt"><h2>${t}</h2>${x}</div>`),ok=(c,t)=>`<div class="chk ${c}">${t}</div>`;
+h.push(`<div class="rt"><h1 style="font-size:1.3rem">${esc($('#pj').value||'Business analysis report')}</h1><p>Client: ${esc($('#cl').value||'-')} | Prepared by: ${esc($('#pb').value||'-')} | Date: ${esc($('#dt').value)} | Revision: ${esc($('#rv').value||'-')}</p><p>${esc($('#pr').value)}</p><p>File: ${esc(FN)}</p></div>`);
+if(on('rp-sum'))sec('Executive summary',(insights().map(x=>'<p>'+x+'</p>').join('')||'<p>No KPIs available.</p>')+(recs().slice(0,3).map(r=>`<p><b>${esc(r.p)} priority:</b> ${esc(r.t)}.</p>`).join('')));
+if(on('rp-ov')){const c=k=>H.slice(0,NC0).filter(x=>T[x]==k).length;sec('Dataset overview',`<p>${n} rows and ${NC0} columns: ${c('num')} numeric, ${c('cat')} category, ${c('date')} date.</p>`+table(['Column','Type'],H.slice(0,NC0).map(x=>[x,T[x]=='num'?'number':T[x]=='date'?'date':'category/text'])))}
+if(on('rp-dq'))sec('Data quality assessment',`<p>Health score: <b>${s.score}/100</b>. Missing cells: ${s.mc}. Duplicate rows: ${s.dup}.</p>`+(qHtml(s.q,ok)||ok('pass','No structural issues found.'))+(LOGS.length?'<p><b>Cleaning history</b></p><ul>'+LOGS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>No cleaning was applied. The original data is used.</p>'));
+if(on('rp-kpi')&&b)sec('KPI summary',table(['KPI','Value','Formula','Source'],b.K.map(k=>[k.l,k.v,k.f,k.s])));
+if(on('rp-ins')&&b&&b.seg)sec('Segment insights',table([b.g,'Total','Share'],b.seg.slice(0,8).map(([k,v])=>[k,fmt(v),(b.sum?v/b.sum*100:0).toFixed(1)+'%'])));
+if(on('rp-rc')&&b&&b.d&&b.g){const r=rcCalc(b.m,b.d,b.g,'last');sec('Root-cause findings',r.err?'<p>'+esc(r.err)+'</p>':rcSummary(r,3))}
+if(on('rp-fc'))sec('Model results',LAST?`<p>Latest analysis: best model <b>${esc(LAST.model)}</b>, test ${esc(LAST.sl)} ${esc(LAST.sv)}, ${esc(LAST.tl.toLowerCase())}: ${esc(LAST.tv)}, acceptance status ${esc(LAST.status)}. See the Results page for full metrics.</p>`:'<p>No model has been run yet.</p>');
+if(on('rp-rec'))sec('Recommendations',recHtml(recs()));
+if(on('rp-meth'))sec('Methodology and limitations',`<ul><li>All figures are calculated in your browser from the uploaded data. No external service is used.</li><li>KPI definitions: value = ${esc($('#bm').value)}${$('#bc').value?', cost = '+esc($('#bc').value):''}${$('#bd').value?', date = '+esc($('#bd').value):''}; filters applied: ${$('#bf1').value||$('#bf2').value||$('#bfv').value?'yes':'none'}.</li><li>Cost columns are matched by name; confirm they hold real costs.</li><li>Root-cause findings show contributors and associations, not proven causes.</li><li>Forecasts are estimates, not guaranteed outcomes.</li><li>Models train on up to 4,000 rows.</li></ul>`);
+out.innerHTML=h.join('')}
+
+/* ----- cleaning engine with history ----- */
+let LOGS=[],PG=0;
+function doClean(){if(!H.length)return;const oc=H.slice(0,NC0),b4=STAT.score,log=[];
+if($('#cl-trim').checked){let ch=0;oc.filter(h=>T[h]=='cat').forEach(h=>{const cnt={};C[h].forEach(x=>{const k=x.replace(/\s+/g,' ').trim();cnt[k]=(cnt[k]||0)+1});const canon={};Object.keys(cnt).forEach(k=>{const l=k.toLowerCase();if(!(l in canon)||cnt[k]>cnt[canon[l]])canon[l]=k});
+C[h]=C[h].map(x=>{const k=x.replace(/\s+/g,' ').trim(),r=k===''?'':canon[k.toLowerCase()];if(r!==x)ch++;return r})});log.push(`Standardised spelling, case and spaces in category columns (${ch} cells changed)`)}
+if($('#cl-dup').checked){const st=new Set(),keep=[];let dp=0;for(let i=0;i<n;i++){const k=oc.map(h=>C[h][i]).join('\u0001');if(st.has(k)){keep.push(false);dp++}else{st.add(k);keep.push(true)}}
+if(dp){H.forEach(h=>{C[h]=C[h].filter((_,i)=>keep[i]);if(N0[h])N0[h]=N0[h].filter((_,i)=>keep[i])});n-=dp}log.push(`Removed ${dp} duplicate rows`)}
+const nf=$('#cl-num').value;if(nf!='none'){let ch=0;oc.filter(h=>T[h]=='num').forEach(h=>{const v=N0[h].filter(isFinite).sort((a,b)=>a-b);if(!v.length)return;const f=nf=='mean'?avg(v):nf=='zero'?0:v[v.length>>1];N0[h]=N0[h].map((x,i)=>{if(isFinite(x))return x;C[h][i]=String(f);ch++;return f})});log.push(`Filled ${ch} missing numbers with the ${nf=='zero'?'value 0':nf}`)}
+const cf=$('#cl-cat').value;if(cf!='none'){let ch=0;oc.filter(h=>T[h]=='cat').forEach(h=>{const cnt={};C[h].forEach(x=>{if(x!=='')cnt[x]=(cnt[x]||0)+1});const f=cf=='mode'?(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||'Unknown'):'Unknown';C[h]=C[h].map(x=>{if(x!=='')return x;ch++;return f})});log.push(`Filled ${ch} missing category cells with ${cf=='mode'?'the most common value':'"Unknown"'}`)}
+if($('#cl-out').value=='cap'){let ch=0;oc.filter(h=>T[h]=='num').forEach(h=>{const v=N0[h].filter(isFinite).sort((a,b)=>a-b),q=p=>v[Math.floor(p*(v.length-1))],i=q(.75)-q(.25),lo=q(.25)-1.5*i,hi=q(.75)+1.5*i;N0[h]=N0[h].map((x,k)=>{if(!isFinite(x)||(x>=lo&&x<=hi))return x;const c=Math.min(Math.max(x,lo),hi);C[h][k]=String(c);ch++;return c})});log.push(`Capped ${ch} outlier values to the IQR limits`)}
+N=N0;refreshAll();const af=STAT.score;LOGS.push(...log.map(x=>x),`Data health score: ${b4} to ${af}`);renderLog()}
+function revertClean(){if(!ORIG)return;C=cloneObj(ORIG.C);N0=cloneObj(ORIG.N);N=N0;n=ORIG.n;refreshAll();LOGS.push('Reverted to the original uploaded data');renderLog()}
+function renderLog(){$('#clogout').innerHTML=LOGS.length?'<p><b>Cleaning history</b></p><ul>'+LOGS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="tip">No cleaning applied yet. Your original data is kept safe and can be restored at any time.</p>'}
+function refreshAll(){profile();corr();fillSel();fillBI();renderPreview(PG);dash();renderLog()}
+
+/* ----- workspace: preview, remove, save/open project ----- */
+function renderPreview(p){if(!H.length){$('#wsp').innerHTML='';return}PG=Math.max(0,Math.min(p||0,Math.ceil(n/50)-1));const cols=H.slice(0,NC0),a=PG*50;
+$('#wsp').innerHTML=`<h2 style="margin-top:12px">Dataset preview</h2><p class="tip"><b>${esc(FN)}</b>: ${n} rows, ${NC0} columns. Showing rows ${a+1} to ${Math.min(n,a+50)}.</p>`+table(cols,Array.from({length:Math.min(50,n-a)},(_,i)=>cols.map(h=>C[h][a+i])))+`<p><button class="ghost" id="pgp">Previous</button> <button class="ghost" id="pgn">Next</button> <button class="ghost" id="rmv">Remove dataset</button> <button class="ghost" id="svp">Save project (.json)</button> <button class="ghost" id="opp">Open project or JSON</button></p>`;
+$('#pgp').onclick=()=>renderPreview(PG-1);$('#pgn').onclick=()=>renderPreview(PG+1);$('#rmv').onclick=()=>{if(confirm('Remove this dataset from the workspace? Your original file is not changed.'))clearAll()};$('#svp').onclick=saveProject;$('#opp').onclick=()=>$('#file').click()}
+function clearAll(){H=[];C={};N={};N0={};T={};n=0;NC0=0;STAT=null;LAST=null;ORIG=null;LOGS=[];FN='';CHAT=[];SC=[];RES=null;
+['#prof','#wsp','#eda','#bik','#bit','#chat','#chips','#rcout','#recout','#scout','#rpt','#clogout'].forEach(s=>{const e=$(s);if(e)e.innerHTML=''});$('#res').innerHTML='<p class="tip">Run an analysis to see results here.</p>';
+['#target','#feat','#date','#bm','#bc','#bd','#bg','#bfv','#rm','#rd','#rg'].forEach(s=>$(s).innerHTML='');dash();go('s1')}
+function saveProject(){const oc=H.slice(0,NC0),o={baStudio:1,v:2,fn:FN,rows:[oc,...Array.from({length:n},(_,i)=>oc.map(h=>C[h][i]))],fields:{pj:$('#pj').value,cl:$('#cl').value,pb:$('#pb').value,dt:$('#dt').value,rv:$('#rv').value,pr:$('#pr').value},map:{bm:$('#bm').value,bc:$('#bc').value,bd:$('#bd').value,bg:$('#bg').value}};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=(($('#pj').value||'ba-project').replace(/[^\w-]+/g,'_'))+'.json';a.click()}
+function loadProject(o){setData(o.rows);FN=o.fn||'project';Object.entries(o.fields||{}).forEach(([k,v])=>{if($('#'+k))$('#'+k).value=v});const mp=o.map||{};['bm','bc','bd','bg'].forEach(k=>{if(mp[k]!==undefined&&[...$('#'+k).options].some(x=>x.value==mp[k]))$('#'+k).value=mp[k]});fillFV();dash();renderPreview(0)}
+
+/* ----- wiring ----- */
+['#bm','#bc','#bd','#bf1','#bf2','#bfv'].forEach(s=>$(s).onchange=renderBI);$('#bg').onchange=()=>{fillFV();renderBI()};
+$('#rcgo').onclick=renderRC;$('#ask1').onclick=()=>doAsk($('#q').value);$('#q').onkeydown=e=>{if(e.key=='Enter')doAsk($('#q').value)};$('#askclr').onclick=()=>{CHAT=[];renderAsk()};
+['#sp','#sv','#sc2'].forEach(s=>$(s).oninput=renderSC);$('#scadd').onclick=addSC;$('#scclr').onclick=()=>{SC=[];renderSC()};
+$('#rptgo').onclick=buildReport;$('#rptprint').onclick=()=>print();$('#rptk').onclick=exportKPI;$('#rptd').onclick=exportData;
+$('#cl-apply').onclick=doClean;$('#cl-rev').onclick=revertClean;$('#cmth').onchange=corr;$('#tg').onclick=()=>document.querySelector('.side').classList.toggle('hide');
+
+$('#dt').value=new Date().toISOString().slice(0,10);let PT;
+addEventListener('beforeprint',()=>{$('#phead').innerHTML=`<h2>${esc($('#pj').value||'Analysis report')}</h2><p>Client: ${esc($('#cl').value||'-')} | Prepared by: ${esc($('#pb').value||'-')} | Date: ${esc($('#dt').value)} | Revision: ${esc($('#rv').value||'-')}</p><p>${esc($('#pr').value)}</p><p>File: ${esc(FN)} | Built by Rohit Chausali</p>`;PT=document.documentElement.dataset.theme;if(PT=='dark')theme('light')});
+addEventListener('afterprint',()=>{if(PT=='dark')theme('dark')});
+window.addEventListener('resize',()=>RES&&RES.redraw&&RES.redraw());
+}
+
+</script>
 </body>
 </html>
