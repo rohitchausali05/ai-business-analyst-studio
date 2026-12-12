@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Business Analyst Studio 3.0 – by Rohit Chausali</title>
+<title>AI Business Analyst Studio 4.0 – by Rohit Chausali</title>
 <meta name="description" content="Upload a CSV or Excel file and run time series, regression and classification models in your browser. Works offline.">
 <style>
-:root{--p:#F97316;--bg:#F4F0EB;--side:#FFFFFF;--sf:#ECE8E3;--tx:#1F2937;--mu:#6B7280;--bd:#D9D3CC;--ok:#16a34a;--wa:#d97706;--er:#dc2626;--sh:0 4px 14px #0002}
-[data-theme=dark]{--p:#FB923C;--bg:#121212;--side:#1A1A1A;--sf:#1F1F1F;--tx:#F3F4F6;--mu:#9CA3AF;--bd:#2E2E2E;--sh:none}
+:root{--p:#C2410C;--or:#F97316;--bg:#F6F1EA;--side:#FFFFFF;--sf:#FFFFFF;--tx:#1F2937;--mu:#6B7280;--bd:#E6DDD0;--ok:#115E59;--wa:#92400E;--er:#991B1B;--okb:#CCFBF1;--wnb:#FEF3C7;--erb:#FEE2E2;--blue:#2563EB;--teal:#0F766E;--actb:#FFEDD5;--sh:0 2px 8px #7c5a2d14}
+[data-theme=dark]{--p:#FB923C;--or:#FB923C;--bg:#0F0F10;--side:#151517;--sf:#18181A;--tx:#F4F4F5;--mu:#A1A1AA;--bd:#26262A;--ok:#5EEAD4;--wa:#FBBF24;--er:#FCA5A5;--okb:#10312D;--wnb:#3A2A0C;--erb:#3B1414;--blue:#93C5FD;--teal:#5EEAD4;--actb:#2A1A0C;--sh:none}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
 .app{display:flex;min-height:100vh}
@@ -116,36 +116,102 @@ h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
 .fin input{flex:1}
 .bub.ai button.chip2{margin:2px 4px 2px 0}
 @media print{#fab,#fpanel{display:none!important}}
+
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:14px}
+h1,h2,.kpi b,.hn,.kn,.logo{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif}
+.side{width:72px;align-items:center;padding:16px 0}
+.brand{padding:0 0 12px}.brand>div:last-child{display:none}
+.logo{color:#1a0e05;background:var(--or)}
+#nav{display:flex;flex-direction:column;gap:6px;align-items:center}
+#nav button{position:relative;width:44px;height:44px;padding:0;margin:0;border-radius:12px;display:grid;place-items:center;color:var(--mu);background:transparent;border:1px solid transparent}
+#nav button svg{width:20px;height:20px}
+#nav button:hover{background:#f973161f;color:var(--tx)}
+#nav button.act{background:var(--actb);border-color:var(--p);color:var(--p)}
+#nav button::after{content:attr(data-tip);position:absolute;left:54px;top:50%;transform:translateY(-50%);background:var(--tx);color:var(--bg);padding:3px 9px;border-radius:7px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;z-index:20;transition:opacity .12s}
+#nav button:hover::after,#nav button:focus-visible::after{opacity:1}
+.sfoot{display:none}
+#tg{display:none}
+.top h1{font-size:1.6rem;line-height:1.2}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:0 12px;height:44px;min-width:280px;margin:0}
+.cmd span{color:var(--mu);font-size:12px;white-space:nowrap}
+.cmd input{flex:1;border:0;background:transparent;outline:0;padding:0;min-width:0}
+button{background:linear-gradient(180deg,#FF8A2A,#F97316);color:#1a0e05}
+button.ghost{background:var(--sf);color:var(--tx)}
+.card,.kpi,.rec{border-radius:16px}
+.kpi b{font-size:1.35rem}
+.badge{color:inherit;font-weight:600}
+.g{background:var(--okb);color:var(--ok)}.y{background:var(--wnb);color:var(--wa)}.r{background:var(--erb);color:var(--er)}
+.chk.pass{color:var(--ok);background:var(--okb);border-color:transparent}
+.chk.info{color:var(--p);background:var(--actb);border-color:transparent}
+.chk.warn{color:var(--wa);background:var(--wnb);border-color:transparent}
+.chk.fail{color:var(--er);background:var(--erb);border-color:transparent}
+.drop{border-color:var(--or)}
+.bub.me{color:#1a0e05;background:var(--or)}
+.bub.ai{background:var(--sf)}
+.hero{background:var(--or);color:#1a0e05;border-radius:16px;padding:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;overflow:hidden}
+.hl{font-size:12px;letter-spacing:.06em;font-weight:600}
+.hn{font-size:46px;font-weight:700;line-height:1.1;margin:6px 0}
+.hd{font-weight:600}
+.kn{font-size:32px;font-weight:700;line-height:1.2;margin:6px 0}
+.kn small{font-size:14px;color:var(--mu);font-weight:500;margin-left:4px}
+.row3{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.row2{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin-bottom:18px}
+.ringbox{display:flex;justify-content:center;margin:10px 0}
+body.docked #fpanel{right:0;top:0;bottom:0;width:340px;height:auto;border-radius:0;border-width:0 0 0 1px;box-shadow:none;background:var(--side)}
+body.docked .main{margin-right:340px}
+#dash .kpis{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+body.docked .fchips{max-height:150px}
+body.docked #fab{display:none}
+@media(max-width:1000px){.row3,.row2{grid-template-columns:1fr}.hn{font-size:36px}.cmd{min-width:0;flex:1}}
+@media(max-width:800px){.side{width:100%;height:auto;position:static;flex-direction:row;align-items:center;padding:8px 10px}.brand{padding:0 10px 0 0}#nav{flex-direction:row;overflow-x:auto}#nav button::after{display:none}#tg{display:inline-block}}
+#nav,.side{overflow:visible}
+.side{z-index:6}
+tr[data-i="0"]{background:var(--actb)}
+tr[data-i="0"] td:first-child{font-weight:600}
+.top>div:first-child{flex:0 1 380px;min-width:0}
+.acts{flex:1;flex-wrap:nowrap;justify-content:flex-end}
+.cmd{flex:1 1 180px;min-width:160px;max-width:300px}
+.chip{max-width:130px}
+@media(max-height:700px){.side{overflow-y:auto}#nav button::after{display:none}}
+@media(max-width:800px){.top{flex-direction:column;align-items:stretch}.top>div:first-child{flex:none}.acts{flex-wrap:wrap;justify-content:flex-start}.cmd{flex:1 1 100%;max-width:none}.top h1{font-size:1.25rem}}
+@media print{body.docked .main{margin-right:0}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST 3.0</b><small>by Rohit Chausali</small></div></div>
-<nav id="nav">
-<button data-go="dash">📊 Dashboard</button>
-<button data-go="s1">📁 Data Workspace</button>
-<button data-go="s2">🧾 Data Quality</button>
-<button data-go="bi">📈 Business Intelligence</button>
-<button data-go="ask">💬 Assistant</button>
-<button data-go="rc">🔎 Root Cause</button>
-<button data-go="s3">🔗 Correlations</button>
-<button data-go="s4">⚙️ Run Analysis</button>
-<button data-go="s5">🏆 Results</button>
-<button data-go="sc">🎛️ Scenarios</button>
-<button data-go="rec">✅ Recommendations</button>
-<button data-go="rep">📄 Reports</button>
+<div class="brand"><div class="logo">BA</div><div><b>BUSINESS ANALYST 4.0</b><small>by Rohit Chausali</small></div></div>
+<nav id="nav" aria-label="Main">
+<button data-go="dash" aria-label="Dashboard" data-tip="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></button>
+<button data-go="s1" aria-label="Data Workspace" data-tip="Data Workspace" title="Data Workspace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></button>
+<button data-go="s2" aria-label="Data Quality" data-tip="Data Quality" title="Data Quality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></button>
+<button data-go="bi" aria-label="Business Intelligence" data-tip="Business Intelligence" title="Business Intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9m6 7V4m6 12v-5"/></svg></button>
+<button data-go="ask" aria-label="Assistant" data-tip="Assistant" title="Assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+<button data-go="rc" aria-label="Root Cause" data-tip="Root Cause" title="Root Cause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+<button data-go="s3" aria-label="Correlations" data-tip="Correlations" title="Correlations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="16" r="1.5"/><circle cx="12" cy="11" r="1.5"/><circle cx="17" cy="6" r="1.5"/><path d="M4 20L20 4"/></svg></button>
+<button data-go="s4" aria-label="Run Analysis" data-tip="Run Analysis" title="Run Analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>
+<button data-go="s5" aria-label="Results" data-tip="Results" title="Results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></button>
+<button data-go="sc" aria-label="Scenarios" data-tip="Scenarios" title="Scenarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+<button data-go="rec" aria-label="Recommendations" data-tip="Recommendations" title="Recommendations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></button>
+<button data-go="rep" aria-label="Reports" data-tip="Reports" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></button>
 </nav>
 <div class="sfoot">Regression · Classification · Time series · Works offline</div>
 </aside>
 <div class="main">
 <div class="top"><div style="display:flex;gap:10px;align-items:center"><button class="ghost" id="tg" aria-label="Show or hide the sidebar">☰</button><div><h1 id="vt">Dashboard</h1><p id="vs"></p></div></div>
-<div class="acts"><span class="chip" id="ds">No dataset</span><button class="ghost" id="th" aria-label="Switch light or dark theme">🌙 Theme</button><button id="toprun">▶ Run analysis</button></div></div>
+<div class="acts"><label class="cmd"><span>Ctrl K</span><input id="cmd" placeholder="Ask or tell me what to do..." aria-label="Command bar"></label><span class="chip" id="ds">No dataset</span><button class="ghost" id="th" aria-label="Switch light or dark theme">🌙 Theme</button><button id="toprun">▶ Run analysis</button></div></div>
 <main>
 
-<section class="view on" id="dash"><div class="kpis" id="kpis"></div>
-<div class="two"><div class="card"><h2>Dataset Summary</h2><div id="sum"></div></div><div class="card"><h2>Data Checks</h2><div id="chk"></div></div></div>
-<div class="two"><div class="card"><h2>Key Insights</h2><div id="ins"></div></div><div class="card"><h2>Top Recommendations</h2><div id="drec"></div></div></div></section>
+<section class="view on" id="dash">
+<div class="row3" id="hero"></div>
+<div class="kpis" id="kpis"></div>
+<div class="row2"><div class="card"><div class="lbl">Trend and forecast</div><canvas id="cdash1" style="height:260px"></canvas><p class="tip" id="dashnote"></p></div>
+<div class="card"><div class="lbl">Data health</div><div id="ring" class="ringbox"></div><div id="chk"></div></div></div>
+<div class="row2"><div class="card"><div class="lbl">By segment</div><canvas id="cdash2" style="height:220px"></canvas></div>
+<div class="card"><div class="lbl">What to look at</div><div id="drec" style="margin-top:8px"></div><div class="lbl" style="margin-top:14px">Key insights</div><div id="ins" style="margin-top:6px"></div></div></div>
+<div class="card"><h2>Dataset summary</h2><div id="sum"></div></div></section>
 
 <section class="view" id="s1"><div class="card"><h2>Project information</h2><div class="grid">
 <div><label for="pj">Project name</label><input id="pj"></div><div><label for="cl">Client</label><input id="cl"></div><div><label for="pb">Prepared by</label><input id="pb" value="Rohit Chausali"></div><div><label for="dt">Date</label><input id="dt" type="date"></div><div><label for="rv">Revision</label><input id="rv" value="R0"></div><div><label for="pr">Business problem</label><input id="pr" placeholder="e.g. Forecast monthly sales"></div></div></div><div class="card"><h2>Upload your data</h2>
@@ -234,7 +300,7 @@ h3{font-size:.95rem;margin:14px 0 4px;color:var(--p)}
 /* AI Business Analyst Studio - by Rohit Chausali. No libraries, works offline. */
 let sd=42;const rnd=()=>(sd=(sd*1664525+1013904223)%4294967296)/4294967296;
 const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0;
-const fmt=v=>Math.abs(v)>=1e5||(v!==0&&Math.abs(v)<.01)?v.toExponential(1):+v.toFixed(2);
+const fmt=v=>{const a=Math.abs(v);if(!isFinite(v))return String(v);if(a>=1e9||(v!==0&&a<.01))return v.toExponential(1);return a>=1000?(+v.toFixed(a>=1e5?0:1)).toLocaleString(undefined,{maximumFractionDigits:1}):+v.toFixed(2)};
 const f3=v=>isFinite(v)?+v.toFixed(3):'-';
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 
@@ -346,7 +412,7 @@ const TS={'Naive':(a,h)=>Array(h).fill(a[a.length-1]),
 'Exp Smoothing':ses,'Holt (trend)':holt,'Holt-Winters':hwint,'AR(3)':ar};
 
 /* ---------- charts (canvas, no libraries) ---------- */
-function cc(){const s=getComputedStyle(document.documentElement),g=k=>s.getPropertyValue(k).trim();return{tx:g('--tx'),mu:g('--mu'),bd:g('--bd'),p:g('--p')}}
+function cc(){const s=getComputedStyle(document.documentElement),g=k=>s.getPropertyValue(k).trim();return{tx:g('--tx'),mu:g('--mu'),bd:g('--bd'),p:g('--p'),blue:g('--blue'),teal:g('--teal')}}
 function setup(cv){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.scale(d,d);return[g,w,h]}
 function plot(cv,S,o={}){const[g,w,h]=setup(cv),c=cc(),m={l:55,r:15,t:26,b:30};
 const xs=S.flatMap(s=>s.x),ys=S.flatMap(s=>[...s.y,...(s.lo||[]),...(s.hi||[])]).filter(isFinite);
@@ -363,7 +429,7 @@ else{g.setLineDash(s.dash?[5,4]:[]);g.lineWidth=2;g.beginPath();s.x.forEach((v,i
 let lx=w-m.r;g.textAlign='right';S.filter(s=>s.n).reverse().forEach(s=>{const t='\u25CF '+s.n;g.fillStyle=s.c;g.fillText(t,lx,14);lx-=g.measureText(t).width+12})}
 function bars(cv,L,V,title){const[g,w,h]=setup(cv),c=cc(),mx=Math.max(...V,1e-9),bh=Math.min(24,(h-30)/L.length);
 g.font='bold 12px sans-serif';g.fillStyle=c.tx;g.fillText(title,0,14);g.font='11px sans-serif';
-L.forEach((l,i)=>{const y=26+i*bh,bw=(w-170)*V[i]/mx;g.fillStyle=c.mu;g.textAlign='right';g.fillText(l.slice(0,22),130,y+bh*.65);g.fillStyle=c.p;g.fillRect(138,y+2,Math.max(1,bw),bh-5);g.textAlign='left';g.fillStyle=c.tx;g.fillText(fmt(V[i]),142+bw,y+bh*.65)})}
+L.forEach((l,i)=>{const y=26+i*bh,bw=(w-225)*V[i]/mx;g.fillStyle=c.mu;g.textAlign='right';g.fillText(l.slice(0,22),130,y+bh*.65);g.fillStyle=c.p;g.fillRect(138,y+2,Math.max(1,bw),bh-5);g.textAlign='left';g.fillStyle=c.tx;g.fillText(fmt(V[i]),142+bw,y+bh*.65)})}
 
 /* ---------- app (browser only) ---------- */
 if(typeof document!=='undefined'){
@@ -377,14 +443,14 @@ if(!on)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){$('#lt')
 let i=0;$('#lt').textContent='';li=setInterval(()=>{i=(i+1)%(full.length+10);$('#lt').textContent=full.slice(0,i||1)},130)}
 const status=m=>{$('#ls').textContent=m};
 const TITLES={dash:['Dashboard','Overview of the current dataset'],s1:['Data Workspace','Upload, inspect and manage your dataset (CSV, Excel or JSON)'],s2:['Data Quality & Profiling','Column types, quality checks, cleaning and data health'],s3:['Correlations','How numeric columns move together'],s4:['Run Analysis','Pick a task, target and features'],s5:['Results','Model comparison, metrics and charts'],bi:['Business Intelligence','KPIs with formulas, trends and segment performance'],ask:['AI Business Analyst','Ask questions in plain language. Answers come from real calculations'],rc:['Root Cause Analysis','What contributed to a change, and what is only a hypothesis'],sc:['Scenario & What-If','Simulate changes to price, volume and cost'],rec:['Recommendations','Findings, evidence, priority and suggested actions'],rep:['Reports & Exports','Executive report, KPI and data exports']};
-function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go==id));$('#vt').textContent=TITLES[id][0];$('#vs').textContent=TITLES[id][1];scrollTo(0,0);if(id=='s5'&&RES&&RES.redraw)RES.redraw();const fx={bi:renderBI,ask:renderAsk,sc:renderSC,rec:renderRec}[id];if(fx&&H.length)fx();try{renderChips()}catch(e){}}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go==id));$('#vt').textContent=TITLES[id][0];$('#vs').textContent=TITLES[id][1];if(id=='dash'){const hr=new Date().getHours();$('#vt').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', '+(($('#pb').value||'').split(' ')[0]||'there');dashSub()}scrollTo(0,0);if(id=='s5'&&RES&&RES.redraw)RES.redraw();const fx={dash:dashDraw,bi:renderBI,ask:renderAsk,sc:renderSC,rec:renderRec}[id];if(fx&&H.length)fx();try{renderChips()}catch(e){}}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#toprun').onclick=()=>H.length?$('#run').click():go('s1');
 function dash(){const s=STAT,has=H.length&&s,cnt=k=>H.slice(0,NC0).filter(h=>T[h]==k).length,ok=(c,t)=>`<div class="chk ${c}">[${{pass:'PASS',info:'INFO',warn:'WARNING'}[c]}] ${t}</div>`;
 const st=!has?['NO DATA','y']:s.score>=80?['GOOD','g']:s.score>=60?['FAIR','y']:['POOR','r'];
-$('#kpis').innerHTML=[['ROWS',has?n:0,''],['COLUMNS',NC0,''],['NUMERIC COLUMNS',cnt('num'),''],['MISSING CELLS',has?s.mc:0,''],['DUPLICATE ROWS',has?s.dup:0,''],['HEALTH SCORE',has?s.score:0,'/100']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join('')+`<div class="kpi"><span>OVERALL STATUS</span><b>${st[0]}</b><span class="badge ${st[1]}" style="display:inline-block;margin-top:4px;color:#fff">${st[0]}</span></div>`+(LAST?[['BEST MODEL',LAST.model],['TEST '+LAST.sl,LAST.sv],[LAST.tl,LAST.tv],['ACCEPTANCE',LAST.status]].map(k=>`<div class="kpi"><span>${k[0]}</span><b style="font-size:1.1rem">${esc(k[1])}</b></div>`).join(''):'');
+$('#kpis').innerHTML=[['ROWS',has?n:0,''],['COLUMNS',NC0,''],['NUMERIC COLUMNS',cnt('num'),''],['MISSING CELLS',has?s.mc:0,''],['DUPLICATE ROWS',has?s.dup:0,''],['HEALTH SCORE',has?s.score:0,'/100']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}<small>${k[2]}</small></b></div>`).join('')+`<div class="kpi"><span>OVERALL STATUS</span><b>${st[0]}</b><span class="badge ${st[1]}" style="display:inline-block;margin-top:4px">${st[0]}</span></div>`+(LAST?[['BEST MODEL',LAST.model],['TEST '+LAST.sl,LAST.sv],[LAST.tl,LAST.tv],['ACCEPTANCE',LAST.status]].map(k=>`<div class="kpi"><span>${k[0]}</span><b style="font-size:1.1rem">${esc(k[1])}</b></div>`).join(''):'');
 $('#sum').innerHTML=has?`<p>File: <b>${esc(FN)}</b></p><p><b>${n}</b> rows, <b>${NC0}</b> columns</p><p>Numbers: <b>${cnt('num')}</b> &middot; Categories: <b>${cnt('cat')}</b> &middot; Dates: <b>${cnt('date')}</b></p>`:'<p class="tip">No file loaded yet.</p>';
-$('#chk').innerHTML=!has?ok('warn','No data loaded yet. Add a CSV or Excel file on the Upload Data page.'):
+$('#chk').innerHTML=!has?ok('warn','No data loaded yet. Add a CSV or Excel file on the Data Workspace page.'):
 (s.mc==0?ok('pass','No missing values.'):ok(s.mc/(n*H.length)>.05?'warn':'info',s.mc+' missing cells will be filled automatically when models run.'))+
 (s.dup==0?ok('pass','No duplicate rows.'):ok('warn',s.dup+' duplicate rows found.'))+
 (n<30?ok('warn','Fewer than 30 rows. Model results will be unreliable.'):ok('pass',n+' rows is enough for modelling.'))+
@@ -393,7 +459,7 @@ $('#chk').innerHTML=!has?ok('warn','No data loaded yet. Add a CSV or Excel file 
 const show=(id,v=true)=>$(id).classList.toggle('hide',!v);
 
 /* theme */
-function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}RES&&RES.redraw&&RES.redraw();const av=document.querySelector('.view.on');if(av&&H.length&&(av.id=='bi'||av.id=='sc'))go(av.id)}
+function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}RES&&RES.redraw&&RES.redraw();const av=document.querySelector('.view.on');if(av&&H.length&&(av.id=='bi'||av.id=='sc'||av.id=='dash'))go(av.id)}
 let t0;try{t0=localStorage.getItem('theme')}catch(e){}
 theme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 dash();go('dash');
@@ -435,7 +501,7 @@ const dup=n-new Set(Array.from({length:n},(_,i)=>H.map(h=>C[h][i]).join('\u0001'
 $('#prof').innerHTML=`<p><b>${n}</b> rows, <b>${NC0}</b> columns, <b>${dup}</b> duplicate rows. Data health score: <span class="badge ${score>=80?'g':score>=60?'y':'r'}">${score}/100</span></p><p class="tip">How the score is calculated: 100 minus 150 x average missing share, minus 100 x duplicate share, minus 5 per empty or constant column, minus 3 per column with inconsistent categories or invalid dates, minus 2 per column with suspicious negative values.</p>${qHtml(qi,(c,t)=>`<div class="chk ${c}">${t}</div>`)}`+table(['Column','Type','Missing','Unique','Summary'],rows)+`<p class="tip">First rows</p>`+table(H,Array.from({length:Math.min(5,n)},(_,i)=>H.map(h=>C[h][i])))}
 function corr(){const cols=H.filter(h=>T[h]=='num').slice(0,10);if(cols.length<2){$('#eda').innerHTML='<p class="tip">Need at least two numeric columns.</p>';return}
 const r=(a,b)=>{const p=N[a].map((v,i)=>[v,N[b][i]]).filter(q=>isFinite(q[0])&&isFinite(q[1])),ma=avg(p.map(q=>q[0])),mb=avg(p.map(q=>q[1]));let s=0,x=0,y=0;p.forEach(q=>{s+=(q[0]-ma)*(q[1]-mb);x+=(q[0]-ma)**2;y+=(q[1]-mb)**2});return s/Math.sqrt(x*y||1)};
-$('#eda').innerHTML=`<table><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${cols.map(a=>`<tr><th>${esc(a)}</th>${cols.map(b=>{const v=$('#cmth').value=='s'?spear(N0[a],N0[b]):r(a,b);return`<td style="background:rgba(249,115,22,${Math.abs(v).toFixed(2)});color:${Math.abs(v)>.55?'#fff':'inherit'}">${v.toFixed(2)}</td>`}).join('')}</tr>`).join('')}</table>`}
+$('#eda').innerHTML=`<table><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${cols.map(a=>`<tr><th>${esc(a)}</th>${cols.map(b=>{const v=$('#cmth').value=='s'?spear(N0[a],N0[b]):r(a,b);return`<td style="background:rgba(249,115,22,${Math.abs(v).toFixed(2)});color:${Math.abs(v)>.55?'#1a0e05':'inherit'}">${v.toFixed(2)}</td>`}).join('')}</tr>`).join('')}</table>`}
 
 /* selection */
 function fillSel(){const o=hs=>hs.map(h=>`<option>${esc(h)}</option>`).join('');$('#target').innerHTML=o(H);$('#date').innerHTML=o(H.filter(h=>T[h]=='date'));
@@ -519,7 +585,7 @@ const hd=['Model','MAE','RMSE','MAPE %','sMAPE %'],rows=out.map(o=>o.err?[esc(o.
 const csv=[hd,...out.map(o=>o.err?[o.name,'failed']:[o.name,o.te.MAE,o.te.RMSE,o.te.MAPE,o.te.sMAPE])],xl=v=>new Date(v).toISOString().slice(0,10);
 finish(msg+cl.note+chk(checks),hd,rows,csv,i=>{const o=out[i];if(o.err){$('#viz').innerHTML='';return}const c=cc();let fc;try{fc=o.fn(a,h,m)}catch(e){fc=[]}const r=o.te.RMSE*1.96;
 $('#viz').innerHTML='<canvas id="c1"></canvas><h2 style="margin-top:14px">Forecast table</h2>'+table(['Date','Forecast','Lower (approx)','Upper (approx)'],ft.map((x,k)=>[xl(x),f3(fc[k]),f3(fc[k]-r),f3(fc[k]+r)]))+'<p class="tip">Total forecast: '+CUR()+fmt(fc.reduce((p,q)=>p+q,0)*BV())+' (value per unit x forecast).</p>';
-plot($('#c1'),[{x:xs,y:a,c:BLUE,n:'Actual'},{x:xs.slice(-nt),y:o.pt,c:TEAL,dash:1,n:'Test fit'},{x:ft,y:fc,c:c.p,n:'Forecast',lo:fc.map(v=>v-r),hi:fc.map(v=>v+r)}].map(s=>s.n=='Forecast'?{...s,x:[xs[xs.length-1],...ft],y:[a[a.length-1],...fc],lo:[a[a.length-1],...fc.map(v=>v-r)],hi:[a[a.length-1],...fc.map(v=>v+r)]}:s),{title:o.name+' - '+t,xl})})}
+plot($('#c1'),[{x:xs,y:a,c:c.blue,n:'Actual'},{x:xs.slice(-nt),y:o.pt,c:c.teal,dash:1,n:'Test fit'},{x:ft,y:fc,c:c.p,n:'Forecast',lo:fc.map(v=>v-r),hi:fc.map(v=>v+r)}].map(s=>s.n=='Forecast'?{...s,x:[xs[xs.length-1],...ft],y:[a[a.length-1],...fc],lo:[a[a.length-1],...fc.map(v=>v-r)],hi:[a[a.length-1],...fc.map(v=>v+r)]}:s),{title:o.name+' - '+t,xl})})}
 /* ================= v2: Business Intelligence, Analyst, Root Cause, Scenarios, Recommendations, Reports ================= */
 const pad=x=>String(x).padStart(2,'0');
 function isoOf(x){if(/^\d{4}-\d\d-\d\d/.test(x))return x.slice(0,10);const t=new Date(x);return isNaN(t)?'':t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())}
@@ -546,7 +612,7 @@ return L.filter(x=>q[x[0]].length).map(x=>ok(x[2],x[1]+': '+esc(q[x[0]].join(', 
 /* ----- dashboard extras ----- */
 function dashX(){try{const has=H.length&&STAT;$('#ds').textContent=has?FN+' · '+n+' rows':'No dataset';
 $('#ins').innerHTML=has?insights().map(x=>'<p>'+x+'</p>').join('')||'<p class="tip">Not enough columns for insights.</p>':'<p class="tip">Insights appear after you load data.</p>';
-$('#drec').innerHTML=has?recs().slice(0,3).map(r=>`<div class="chk ${r.p=='High'?'warn':'info'}">[${r.p.toUpperCase()}] ${esc(r.t)}: ${esc(r.f)}</div>`).join('')||'<p class="tip">No recommendations yet.</p>':'<p class="tip">Recommendations appear after you load data.</p>';renderChips()}catch(e){}}
+$('#drec').innerHTML=has?recs().slice(0,3).map(r=>`<div class="chk ${r.p=='High'?'warn':'info'}">[${r.p.toUpperCase()}] ${esc(r.t)}: ${esc(r.f)}</div>`).join('')||'<p class="tip">No recommendations yet.</p>':'<p class="tip">Recommendations appear after you load data.</p>';heroX();dashSub();dashDraw();renderChips()}catch(e){}}
 
 /* ----- business intelligence ----- */
 function fillBI(){if(!H.length)return;const R=roles(),oc=H.slice(0,NC0),nums=oc.filter(h=>T[h]=='num'),opt=(a,none)=>(none?'<option value="">(none)</option>':'')+a.map(h=>`<option>${esc(h)}</option>`).join('');
@@ -879,17 +945,46 @@ function renderChips(){const h=suggestions().map(s=>btn(s,s)).join('');['#chips'
 function renderChat(){const h=CHAT.map(c=>`<div class="bub me">${esc(c.q)}</div><div class="bub ai">${c.a}</div>`).join('')||'<p class="tip">Hi! I can answer questions about your data, explain results, run analyses and clean data for you. Tap a suggestion or type below.</p>';
 ['#chat','#fchat'].forEach(s=>{const e=$(s);if(e){e.innerHTML=h;e.scrollTop=e.scrollHeight}});renderChips()}
 function renderAsk(){renderChat()}
-function openChat(){if(curView()!='ask'){$('#fpanel').classList.add('show');$('#fab').classList.remove('pulse');$('#fab').setAttribute('aria-expanded','true')}}
+function openChat(){if(curView()!='ask'){$('#fpanel').classList.add('show');$('#fab').classList.remove('pulse');$('#fab').setAttribute('aria-expanded','true');setDock(true)}}
 async function say(q,label){q=(q||'').trim();if(!q||BUSY)return;BUSY=true;openChat();const ent={q:label||q,a:'<span class="tip">Working on it...</span>'};CHAT.push(ent);renderChat();
 try{ent.a=await handle(q)}catch(err){ent.a='<p>Sorry, that did not work: '+esc(err.message)+'</p>'}BUSY=false;['#q','#fq'].forEach(s=>{const e=$(s);if(e)e.value=''});renderChat()}
 function doAsk(q){say(q)}
 function clearChat(){CHAT=[];WZ=null;PEND=null;CTX={m:null,kind:null};renderChat()}
 function exportChat(){const t=CHAT.map(c=>{const d=document.createElement('div');d.innerHTML=c.a.replace(/<\/(p|li|div)>/g,'\n');return'You: '+c.q+'\nAssistant: '+d.textContent.trim()}).join('\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t||'(empty conversation)'],{type:'text/plain'}));a.download='conversation.txt';a.click()}
 ['#chat','#fchat','#chips','#fchips'].forEach(s=>$(s).addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.send!==undefined)say(b.dataset.send,b.textContent);else if(b.dataset.open){go(b.dataset.open)}}));
-$('#fab').onclick=()=>{const p=$('#fpanel');p.classList.toggle('show');$('#fab').classList.remove('pulse');$('#fab').setAttribute('aria-expanded',p.classList.contains('show'));if(p.classList.contains('show')){renderChat();$('#fq').focus()}};
-$('#fx').onclick=()=>{$('#fpanel').classList.remove('show');$('#fab').setAttribute('aria-expanded','false')};
+$('#fab').onclick=()=>{const p=$('#fpanel');p.classList.toggle('show');$('#fab').classList.remove('pulse');$('#fab').setAttribute('aria-expanded',p.classList.contains('show'));if(p.classList.contains('show')){renderChat();$('#fq').focus();setDock(true)}else setDock(false)};
+$('#fx').onclick=()=>{$('#fpanel').classList.remove('show');$('#fab').setAttribute('aria-expanded','false');setDock(false)};
 $('#fsend').onclick=()=>say($('#fq').value);$('#fq').onkeydown=e=>{if(e.key=='Enter')say($('#fq').value)};$('#fclr').onclick=clearChat;$('#fexp').onclick=exportChat;$('#askclr').onclick=clearChat;
 renderChat();
+
+/* ================= v4: dashboard hero, trend and forecast, health ring, docked assistant, command bar ================= */
+function dashSub(){const e=$('#vs'),a=document.querySelector('.view.on');if(e&&a&&a.id=='dash')e.textContent=(H.length&&STAT?FN+' · '+n+' rows · data health '+STAT.score+'/100':'Load a file or try the sample to begin')+' · by Rohit Chausali'}
+function nextKey(k,g){if(g==7){let y=+k.slice(0,4),m=+k.slice(5,7)+1;if(m>12){m=1;y++}return y+'-'+pad(m)}const d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
+function heroX(){const el=$('#hero');if(!el)return;const b=H.length&&STAT?biCalc():null;
+if(!b){el.innerHTML='<div class="hero"><div><div class="hl">TOTAL VALUE</div><div class="hn">No data yet</div><div class="hd">Load a file or try the sample to begin</div></div></div><div class="card"><div class="lbl">Profit margin</div><div class="kn">-</div></div><div class="card"><div class="lbl">Forecast, next period</div><div class="kn">-</div></div>';$('#ring').innerHTML='';return}
+const s=b.ser,two=s&&s.vals.length>=2,last=two?s.vals[s.vals.length-1]:b.sum,per=two?(s.gran==7?'latest month':'latest day'):'all records';let spark='';
+if(s&&s.vals.length>=3){const v=s.vals,mn=Math.min(...v),mx=Math.max(...v);spark=`<svg width="200" height="70" viewBox="0 0 220 70" fill="none" aria-hidden="true"><polyline points="${v.map((x,i)=>(i/(v.length-1)*220).toFixed(1)+','+(64-(mx==mn?32:(x-mn)/(mx-mn)*56)).toFixed(1)).join(' ')}" stroke="#1a0e05" stroke-width="3" stroke-linejoin="round"/></svg>`}
+const dl=b.growth==null?b.ix.length+' records':(b.growth>=0?'Up ':'Down ')+Math.abs(b.growth).toFixed(1)+'% vs previous '+(s.gran==7?'month':'day');let f=null;
+if(s&&s.vals.length>=6)try{f=TS['Holt (trend)'](s.vals,1)[0]}catch(e){}
+el.innerHTML=`<div class="hero"><div><div class="hl">${esc(('total '+b.m+' · '+per).toUpperCase())}</div><div class="hn">${fmt(last)}</div><div class="hd">${esc(dl)}</div></div>${spark}</div>`+
+(b.margin!=null?`<div class="card"><div class="lbl">Profit margin</div><div class="kn">${b.margin.toFixed(1)}%</div><span class="badge g">After ${esc(b.c)}</span></div>`:`<div class="card"><div class="lbl">Average per record</div><div class="kn">${fmt(avg(b.ix.map(i=>N0[b.m][i]).filter(isFinite)))}</div></div>`)+
+(f!=null?`<div class="card"><div class="lbl">Forecast, next ${s.gran==7?'month':'day'}</div><div class="kn">${fmt(f)}</div><span class="badge y">Quick estimate</span></div>`:`<div class="card"><div class="lbl">Data health</div><div class="kn">${STAT.score}<small>/100</small></div></div>`);
+const sc=STAT.score,C2=2*Math.PI*48;$('#ring').innerHTML=`<svg width="112" height="112" viewBox="0 0 120 120" role="img" aria-label="Health score ${sc} out of 100"><circle cx="60" cy="60" r="48" fill="none" stroke-width="12" style="stroke:var(--bd)"/><circle cx="60" cy="60" r="48" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C2*sc/100).toFixed(1)} ${C2.toFixed(1)}" transform="rotate(-90 60 60)" style="stroke:var(--p)"/><text x="60" y="67" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--tx)">${sc}</text></svg>`}
+function dashDraw(){const c1=$('#cdash1'),c2=$('#cdash2'),a=document.querySelector('.view.on');if(!c1||!H.length||!STAT||!a||a.id!='dash')return;const b=biCalc(),c=cc();let note='';
+if(b&&b.ser&&b.ser.vals.length>=2){const v=b.ser.vals,k=b.ser.keys,ser=[{x:v.map((_,i)=>i),y:v,c:c.blue,n:'Actual'}];let fk=[];
+if(v.length>=8){const nt=Math.min(3,v.length>>2),p=TS['Holt (trend)'](v.slice(0,-nt),nt),rm=Math.sqrt(avg(v.slice(-nt).map((q,i)=>(q-p[i])**2))),f=TS['Holt (trend)'](v,6),fy=[v[v.length-1],...f],r=1.96*rm;
+ser.push({x:[v.length-1,...f.map((_,i)=>v.length+i)],y:fy,c:c.p,dash:1,n:'Forecast',lo:fy.map(q=>q-r),hi:fy.map(q=>q+r)});let kk=k[k.length-1];fk=f.map(()=>kk=nextKey(kk,b.ser.gran));note='Forecast: Holt trend for the next 6 periods. The shaded band is an approximate 95% range. For a tested forecast, use Run Analysis.'}else note='Add 8 or more periods to see a forecast.';
+plot(c1,ser,{title:b.m+' by '+(b.ser.gran==7?'month':'day'),xl:q=>{const i=Math.round(q);return k[i]||fk[i-k.length]||''}})}
+else{const[g]=setup(c1);g.fillStyle=c.mu;g.font='13px sans-serif';g.fillText('Choose a date column on Business Intelligence to see the trend.',10,30)}
+$('#dashnote').textContent=note;
+if(b&&b.seg&&b.seg.length){const t=b.seg.slice(0,6);c2.style.height=(40+t.length*24)+'px';bars(c2,t.map(x=>x[0]),t.map(x=>Math.max(0,x[1])),b.m+' by '+b.g)}else{const[g]=setup(c2);g.fillStyle=c.mu;g.font='13px sans-serif';g.fillText('Choose a segment column on Business Intelligence.',10,30)}}
+/* docked assistant on wide screens, command bar, shortcuts */
+const dockable=()=>innerWidth>=1280;
+function setDock(on){document.body.classList.toggle('docked',!!on&&dockable());setTimeout(()=>{const a=document.querySelector('.view.on');if(a&&H.length){const f={dash:dashDraw,bi:renderBI,sc:renderSC}[a.id];if(f)f();if(a.id=='s5'&&RES&&RES.redraw)RES.redraw()}},30)}
+$('#cmd').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){say(e.target.value);e.target.value=''}};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();$('#cmd').focus()}});
+addEventListener('resize',()=>{if(!dockable()&&document.body.classList.contains('docked')){document.body.classList.remove('docked');$('#fpanel').classList.remove('show')}else if(!dockable())document.body.classList.remove('docked');else if($('#fpanel').classList.contains('show'))document.body.classList.add('docked')});
+if(dockable()){$('#fpanel').classList.add('show');$('#fab').classList.remove('pulse');setDock(true);renderChat()}
 
 $('#dt').value=new Date().toISOString().slice(0,10);let PT;
 addEventListener('beforeprint',()=>{$('#phead').innerHTML=`<h2>${esc($('#pj').value||'Analysis report')}</h2><p>Client: ${esc($('#cl').value||'-')} | Prepared by: ${esc($('#pb').value||'-')} | Date: ${esc($('#dt').value)} | Revision: ${esc($('#rv').value||'-')}</p><p>${esc($('#pr').value)}</p><p>File: ${esc(FN)} | Built by Rohit Chausali</p>`;PT=document.documentElement.dataset.theme;if(PT=='dark')theme('light')});
